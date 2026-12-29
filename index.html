@@ -1,0 +1,761 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#072c27"><title>雀学堂 · 苏州麻将</title><style>*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ffdb91;--white:#fff8e5;--muted:#b1ccc1;--edge:#b59454;--dark:#082d27}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 49% 32%,#124a3d 0,#092f29 64%,#062723 100%);color:var(--white);font:16px/1.6 "Microsoft YaHei","PingFang SC",sans-serif}
+body:after,.scene:after{content:"";position:fixed;inset:0;opacity:.055;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='130'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E")}
+button{font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:.55em;border:0;color:inherit;background:none;cursor:pointer;padding:0;line-height:1.4;-webkit-tap-highlight-color:transparent;transition:color .15s,background .2s,transform .18s,box-shadow .18s;touch-action:manipulation}
+button:disabled{cursor:default}
+button:focus-visible{outline:3px solid #ffd773;outline-offset:5px}
+button:hover:enabled{color:var(--gold)}
+.ico{width:1.26em;height:1.26em;flex-shrink:0}
+header{background:#062c26dc;border-bottom:1px solid #e1bb6b30}
+.bar,main{margin:auto;width:min(1140px,91%)}
+.bar,nav,.brand,.tools,.steps,.toolbar,.toolbar>div,.actions,.count,.coach,.answers,.groups,.groups>div,.myhand,.seat,.river,.melds,.melds>div,.reveal,.reference>div,.combo,.combo>div{display:flex;align-items:center}
+.bar,.toolbar,.steps{justify-content:space-between}
+.bar{height:78px;position:relative}
+.brand{font: bold 31px STKaiti,KaiTi,serif;letter-spacing:.06em;gap:13px;color:#ffe3a2}
+.brand .tile{--w:30px;transform:rotate(-11deg);border-radius:16%/12%;box-shadow:0 2px #dbba76,0 4px #028961,1px 5px 6px #001f16}
+nav{position:absolute;left:50%;transform:translateX(-50%);height:100%;gap:clamp(26px,4vw,65px);white-space:nowrap}
+nav button{height:100%;font-size:17px;font-weight:600;color:#c1dbd0;position:relative;padding:0 5px}
+nav .active,.toolbar .on,.toolbar span{color:var(--gold)}
+nav .active:after{content:"";position:absolute;bottom:0;height:3px;left:0;right:0;background:var(--gold);border-radius:6px 6px 0 0;box-shadow:0 0 12px #ffd78342}
+.tools{gap:18px;color:#d9e9db}
+.tools button{width:36px;height:38px;font-size:19px}
+.steps{padding:0 2%;height:clamp(92px,13vh,126px);gap:1.4%}
+.steps button{color:#abc6bc;white-space:nowrap;font-size:16px;font-weight:500}
+.steps span{display:grid;place-items:center;width:31px;height:31px;border:1px solid #618677;border-radius:50%;font:600 16px Arial;background:#123f35}
+.steps i{height:1px;background:#578574;opacity:.52;flex:1}
+.steps .active,.steps .passed{color:var(--gold);font-weight:bold}
+.steps .active span{color:#4e3012;border:1px solid #ffe7b1;background:linear-gradient(#ffe3a2,#ecc478);box-shadow:0 0 0 4px #ffd58a1c}
+.steps .passed span{border-color:#dfbe78}
+.felt{position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 45%,#217556,#106049 59%,#0a493a 100%);border:2px solid #b9995b;border-radius:26px;box-shadow:inset 0 0 45px #002e26b3,0 6px 0 #05261f,0 7px 0 #c9aa6044,0 16px 32px #00160f44}
+.scene{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:24px;z-index:-1}
+.scene:after{position:absolute;opacity:.17;mix-blend-mode:overlay}
+.scene:before{content:"";position:absolute;inset:10px;border-radius:16px;border:1px solid #d5bc7573}
+.corner{position:absolute;width:55px;height:55px;color:#edce82cf;left:16px;top:16px}
+.c1,.c3{left:auto;right:16px;transform:scaleX(-1)}
+.c2,.c3{top:auto;bottom:16px;transform:scaleY(-1)}
+.c3{transform:scale(-1)}
+.bamboo{position:absolute;top:0;left:-2%;width:29%;color:#003b2c;opacity:.32}
+.bamboo.right{top:auto;left:auto;bottom:0;right:-2%;transform:rotate(180deg);opacity:.25}
+.quiz{text-align:center;padding:clamp(38px,5.8vh,70px) 36px clamp(40px,6.8vh,82px)}
+.count{color:#ffe1a0;letter-spacing:1px;font-size:15px;line-height:1.5;justify-content:center;gap:10px}
+.count span{opacity:.65}
+.count i{width:70px;height:1px;margin:0 7px;position:relative;background:linear-gradient(90deg,transparent,#e4c178)}
+.count i:last-child{transform:scaleX(-1)}
+.count i:after{content:"";width:6px;height:6px;transform:rotate(45deg);background:#efcd86;position:absolute;right:0;top:-3px}
+h1{font-size:clamp(29px,3vw,40px);letter-spacing:1.5px;line-height:1.42;margin:14px auto 0;text-shadow:0 3px 6px #043e2a;font-weight:700}
+em{color:#ffda84;font-style:normal}
+.tile{flex:none;display:inline-block;vertical-align:middle;width:var(--w);aspect-ratio:.77;border-radius:12%/9%;position:relative;background:linear-gradient(135deg,#fffdf1 8%,#fffae7 60%,#f5ebcc);border:1px solid #fffde7;box-shadow:inset 0 0 0 1px #fffcf1,inset 0 -2px 4px #d5c39a;user-select:none}
+.tile svg{width:93%;height:94%;position:absolute;top:3%;left:3.5%;overflow:visible;filter:drop-shadow(0 1px 0 #fff)}
+.answers,.actions,.groups,.myhand,.reveal{justify-content:center}
+.answers{margin:clamp(36px,5.6vh,65px) auto clamp(50px,7.6vh,92px);gap:clamp(18px,2.8vw,44px)}
+.pick{--w:clamp(88px,min(10.2vw,14.4vh),136px)}
+.pick .tile,.pictures .tile,.cut .tile,.myhand .tile{box-shadow:inset 1px 2px 0 #fff,inset -1px -2px 3px #dacba9,0 calc(var(--w)*.036) 0 #e9dbb6,0 calc(var(--w)*.065) 0 #bdad8c,0 calc(var(--w)*.085) 0 #42b087,0 calc(var(--w)*.139) 0 #11835e,0 calc(var(--w)*.16) 0 #005a41,0 calc(var(--w)*.23) calc(var(--w)*.135) #00201788}
+.answer,.myhand button{position:relative;border-radius:12%/9%}
+@media(hover:hover){.answer:hover:enabled,.myhand button:hover:enabled{transform:translateY(-6px)}}
+.answer.selected,.myhand .selected{transform:translateY(-10px)!important}
+.selected .tile,.highlight{outline:3px solid #ffdb70;outline-offset:2px;filter:drop-shadow(0 0 8px #ffc44c99)}
+.selected.no .tile{outline-color:#ff997c}
+.answer.selected:after{content:"✓";display:grid;place-items:center;position:absolute;top:-12px;right:-10px;width:26px;height:26px;border-radius:50%;font:bold 18px Arial;color:#254633;background:var(--gold);border:2px solid #12563f}
+.selected.no:after{content:"×";background:#ffaf89}
+.actions{gap:20px;flex-wrap:wrap}
+.gold,.ghost,.choice .answer{border-radius:12px;padding:0 32px;font-weight:600;min-height:52px;font-size:17px;letter-spacing:.04em;white-space:nowrap}
+.ghost,.choice .answer{color:#f4f4d9;background:#083f3488;border:1px solid #b2d0a98f}
+.ghost:hover:enabled,.choice .answer:hover:enabled{border-color:#e8da9e;background:#174e3a}
+.gold{background:linear-gradient(#ffe5a5,#f5c772);color:#493115;border:1px solid #ffe6aa;box-shadow:0 3px 0 #b5843b,0 7px 12px #00271650;min-width:174px}
+.gold:disabled{filter:saturate(.74);opacity:.84}
+.gold:hover:enabled{color:#33220c;filter:brightness(1.07);transform:translateY(-2px)}
+.coach{gap:18px;margin:clamp(18px,3.8vh,50px) auto 22px;padding:0 4%;min-height:108px;line-height:1.85;color:#d7e8df}
+.mascot{flex:none;width:126px;filter:drop-shadow(0 6px 6px #001d1880)}
+.mascot svg{display:block}
+.coach b{color:var(--gold);font-size:19px;letter-spacing:1px;display:inline-block;margin-bottom:3px}
+.bad b{color:#ffaf8f}.good b{color:#9ef2b9}
+.choice .answers{gap:20px;min-height:115px;flex-wrap:wrap}
+.choice .answer{padding:0 28px;min-height:68px;font-size:18px}
+.choice .selected{background:#154335;border-color:var(--gold);color:var(--gold)}
+.choice .pictures .answer{--w:min(6.7vw,82px);padding:12px 13px 21px;gap:5px}
+.choice .pictures .selected .tile{outline:none;filter:none}
+.groups{--w:min(5.4vw,64px);gap:min(1.35vw,20px);margin:30px auto 8px}
+.groups>div,.combo>div,.reveal{gap:3px}
+.given .answers{margin:28px auto 34px;min-height:70px}
+.given h1,.cut h1{font-size:clamp(24px,2.6vw,34px)}
+.cut .answers,.myhand{--w:min(5.5vw,68px);gap:5px}
+.cut .answers{margin:70px auto 85px}
+.toolbar{padding:22px 5px}
+.toolbar b{font-size:21px}.toolbar span{font-size:15px;margin-left:1em}
+.toolbar>div{gap:24px}
+.game,.atlas{padding:35px 6% 42px}
+.game .bamboo,.atlas .bamboo{opacity:.14}
+.seat{gap:15px;min-height:63px;padding:8px 0;border-bottom:1px solid #ffe8b829}
+.person{min-width:55px;display:flex;flex-direction:column}
+.person small{color:var(--muted)}
+.current .person b,.status,.combo b,.reference h3,dialog h3{color:var(--gold)}
+.river,.melds{gap:4px;--w:clamp(22px,2.5vw,31px);flex-wrap:wrap}
+.river{flex:1}.melds{justify-content:flex-end;max-width:48%;gap:8px}
+.melds>div{gap:1px;border-bottom:2px solid #dab772;padding-bottom:3px}
+.status{text-align:center;font-size:19px;font-weight:bold;padding:18px 0 24px}
+.status small{display:inline-block;margin-left:10px}
+.myhand{--w:min(5vw,62px);gap:4px}
+.just{margin-left:1.2%}
+.game .actions{margin-top:31px;min-height:46px;gap:12px}
+.game .actions button{min-width:100px;padding:0 20px;min-height:46px;font-size:16px}
+.reveal{--w:min(4vw,48px);margin:0 0 24px}
+.reveal b{margin-right:10px}
+.reference>div{gap:3%;--w:min(6vw,68px);text-align:center;font-size:14px}
+.reference .tile{display:block;margin:0 auto 7px}
+.reference h3{margin:14px 0 12px}
+.reference small{color:#daebd9;margin-left:15px;font-weight:400}
+.reference+.reference{border-top:1px solid #ffffee33;margin-top:22px}
+.atlas{margin-bottom:25px}
+.combo{gap:35px;margin:20px 0}
+.combo>div{--w:min(5vw,57px);width:28%;justify-content:center}
+.combo p{margin:4px 0}
+dialog{background:#103f35;color:var(--white);width:min(92vw,580px);border-radius:20px;border:1px solid var(--edge);padding:24px 30px;max-height:82vh;line-height:1.8}
+dialog::backdrop{background:#021612aa;backdrop-filter:blur(4px)}
+dialog>button{float:right;padding:6px}
+h2{margin:0 0 12px}dialog h3{margin:12px 0 3px}dialog p{margin:0 0 18px}
+@media(min-width:901px) and (max-height:760px){
+.bar{height:65px}.steps{height:80px}.quiz{padding-top:31px;padding-bottom:36px}.coach{margin-top:16px}.answers{margin:32px auto 46px}.mascot{width:108px}.game{padding-top:20px;padding-bottom:26px}.seat{min-height:52px;padding:4px 0}.toolbar{padding:14px 5px}}
+@media(max-width:1000px){
+.bar,main{width:94%}.steps{padding:0;gap:1%}.steps button{font-size:14px}.steps span{width:26px;height:26px;font-size:14px}.brand{font-size:26px}
+nav button{font-size:16px}.tools{gap:7px}.quiz{padding-left:22px;padding-right:22px}.coach{padding:0 2%}.choice .answers{gap:12px}
+}
+@media(max-width:820px){
+.bar{flex-wrap:wrap;height:auto;padding-top:12px}
+nav{position:static;transform:none;order:3;width:100%;justify-content:space-around;gap:0;height:52px}
+.brand{margin-left:10px;font-size:24px}.brand .tile{--w:24px}
+.steps{height:91px;gap:0;align-items:flex-start;padding-top:18px}
+.steps button{flex-direction:column;gap:7px;width:16.66%;font-size:13px}
+.steps i{margin:13px -3% 0;flex:auto}
+.quiz{padding:38px 14px}
+.pick{--w:14.1vw}.answers{gap:2.5vw}
+.cut .answers,.myhand{--w:5.35vw;gap:.58vw}.choice .answer{font-size:16px;padding:0 16px}
+.choice .pictures .answer{padding:8px 7px 15px;gap:2px}
+.groups{--w:5.28vw;gap:1.35vw}.groups>div{gap:1px}
+.gold,.ghost{min-width:128px;padding:0 20px;min-height:46px;font-size:16px}
+.corner{width:40px;height:40px}.mascot{width:92px}
+.coach{gap:7px;padding:0 7px;margin:22px 0}.coach b{font-size:17px}.coach{line-height:1.65}
+.game,.atlas{padding:28px 4%}.game .corner,.atlas .corner{width:22px;height:22px}
+}
+@media(max-width:600px){
+nav button{font-size:15px;gap:5px}
+h1{font-size:25px;letter-spacing:0;margin-top:20px}
+.given h1,.cut h1{font-size:21px}
+.count{font-size:13px;gap:6px}.count i{width:34px}
+.steps button{font-size:12px}
+.quiz{padding:30px 12px 35px}.answers{gap:2.5vw;margin:43px auto 50px}
+.corner{width:28px;height:28px;top:11px;left:11px}.c1,.c3{left:auto;right:11px}.c2,.c3{top:auto;bottom:11px}
+.scene:before{inset:6px}.felt{border-radius:21px}
+.answer.selected:after{font-size:14px;width:19px;height:19px;right:-4px}
+.actions{gap:11px}
+.gold,.ghost{min-width:116px;font-size:15px;padding:0 13px}
+.coach{align-items:flex-start}.mascot{width:72px;margin-top:11px}
+.coach>div:last-child{flex:1}.coach b{margin-bottom:5px}
+.choice .answers{margin:26px auto 30px;flex-direction:column;gap:12px}
+.choice .answer{min-height:44px;min-width:75%;font-size:16px}
+.choice .pictures{flex-direction:row;gap:2vw}
+.choice .pictures .answer{--w:6.5vw;min-width:0;padding:6px 4px 10px;min-height:0;border-radius:6px}
+.choice .pictures .answer:only-child{--w:12vw}
+.choice .pictures .answer:has(.tile:only-child){--w:14vw}
+.choice .selected{transform:none!important}
+.groups{--w:5.1vw}.groups>div:only-child{--w:10vw}.groups>div:only-child:has(:nth-child(8)){--w:5.8vw}
+.cut .answers,.myhand{flex-wrap:wrap;--w:10.7vw;gap:16px 1vw;max-width:84vw;margin:35px auto}
+.cut .answers{margin:32px auto 39px}
+.myhand{margin:0 auto;--w:10.3vw}.myhand .just{margin-left:1.4vw}
+.toolbar{padding:15px 3px}.toolbar b{font-size:16px}.toolbar span{margin-left:5px;font-size:13px}.toolbar>div{gap:12px;font-size:14px}
+.game .actions button{padding:0 12px;min-width:62px;font-size:15px;min-height:42px}
+.game .actions{margin-top:21px;gap:8px}
+.person{min-width:34px;font-size:14px}.person small{font-size:12px}
+.seat{gap:5px;min-height:47px;padding:5px 0}.river,.melds{--w:5.65vw;gap:2px}.melds{max-width:42%}.melds>div{gap:0}
+.status{font-size:16px;padding:11px 0 17px}
+.reveal{flex-wrap:wrap;--w:5.2vw;gap:1px;margin-bottom:12px}.reveal b{width:100%;text-align:center;font-size:13px}
+.reference>div{gap:1.3%;--w:8vw;font-size:13px}.reference h3{font-size:17px}.reference small{display:block;margin:4px 0}
+.combo{gap:14px;flex-direction:column;text-align:center}.combo>div{--w:10vw;width:auto}
+dialog{padding:18px}
+}
+@media(max-width:360px){.steps button{font-size:12px;letter-spacing:-1px}.choice .pictures .answer{--w:6vw}.toolbar>div{gap:7px;font-size:13px}.toolbar b{font-size:14px}.mascot{width:55px}.pick{--w:13.6vw}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.review{--w:min(4.4vw,52px);margin:0 auto 15px}
+.review>div{flex-direction:column}
+.review>div>div{display:flex;gap:1px}
+.review small{color:var(--gold)}
+.hidden{display:none}
+.river small{color:#aad2be;font-size:13px}
+.melds>div{position:relative}
+.melds>div:before{content:attr(data-kind);font-size:12px;color:#ffe1a7;margin-right:2px}
+@media(min-width:821px) and (max-height:830px){
+.bar{height:65px}.steps{height:80px}.quiz{padding-top:34px;padding-bottom:38px}.coach{margin-top:17px;margin-bottom:9px;min-height:94px}.answers{margin:36px auto 52px}.mascot{width:109px}
+.game{padding-top:23px;padding-bottom:27px}.game .actions{margin-top:24px}
+.seat{min-height:52px;padding:4px 0}.status{padding:14px 0 19px}.toolbar{padding:13px 5px}
+}
+@media(max-width:600px){
+.review{--w:4.1vw;gap:1vw}
+.melds>div:before{font-size:12px}.myhand .selected{transform:translateY(-6px)!important}
+}
+
+.brand small{color:var(--gold);font:500 14px "Microsoft YaHei",sans-serif;letter-spacing:1px;border:1px solid #c8a25899;border-radius:6px;padding:4px 7px}
+.flowers{color:#ffe39f;font-size:14px;padding:5px 7px;min-width:48px;background:#073c30;border-radius:7px;white-space:nowrap}
+.flowerlist{display:flex;gap:6px;flex-wrap:wrap;--w:46px}
+dialog a{color:var(--gold)}
+@media(min-width:821px) and (max-width:1070px){.brand{gap:7px;font-size:23px}.brand small{font-size:12px;padding:3px}.bar nav{left:54%;gap:22px}}
+@media(max-width:600px){.flowers{font-size:12px;min-width:32px;padding:4px}.brand small{font-size:12px}.game .melds{max-width:38%}.groups:has(>div:nth-child(7)){--w:4.8vw}}
+.answer[data-fixed]{opacity:.73}.answer[data-fixed]:after{content:"已碰";position:absolute;bottom:-2px;color:#fff2c8;font-size:12px;line-height:1.3;border-radius:4px;padding:1px 4px;background:#15493d}
+</style><body><header id="head"></header><main id="app"></main><dialog id="dialog"></dialog><script>const $=id=>document.getElementById(id), range=n=>Array.from({length:n},(_,i)=>i)
+const icons={
+learn:'<path d="M12 7C8 4 5 4 2 4v14c4 0 7 1 10 3 3-2 6-3 10-3V4c-3 0-6 0-10 3v14"/>',
+play:'<rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="3.2" d="M8 8h.1M8 16h.1M12 12h.1M16 8h.1M16 16h.1"/>',
+atlas:'<rect x="3" y="3" width="7" height="8" rx="1.5"/><rect x="14" y="3" width="7" height="8" rx="1.5"/><rect x="3" y="15" width="7" height="6" rx="1.5"/><rect x="14" y="15" width="7" height="6" rx="1.5"/>',
+sound:'<path d="M11 4 5 9H2v6h3l6 5zM15 8q4 4 0 8M18 4q8 8 0 16"/>',
+mute:'<path d="M11 4 5 9H2v6h3l6 5zM16 10l6 6m0-6-6 6"/>',
+help:'<circle cx="12" cy="12" r="9.7"/><path d="M9 9a3 3 0 1 1 4.4 2.5Q12 12.3 12 14m0 3h.01"/>',
+bulb:'<path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM10 21h4m-2-4v-6m-2-1 2 2 2-2"/>',
+check:'<path stroke-width="2.6" d="m4 12 5 5L20 6"/>',close:'<path d="M5 5l14 14M5 19 19 5"/>',
+redo:'<path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/>',
+star:'<path d="m12 2 3.1 6.4 7 .9-5.1 5 1.3 7-6.3-3.4-6.3 3.4 1.3-7-5.1-5 7-.9z"/>'}
+function icon(k){return '<svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">'+icons[k]+'</svg>'}
+const num="一二三四五六七八九",hon=['东风','南风','西风','北风','红中','发财','白板','百搭','春','夏','秋','冬','梅','兰','竹','菊','老鼠','财神','猫','聚宝盆'],nameOf=t=>t<27?num[t%9]+'万条筒'[Math.floor(t/9)]:hon[t-27], names=a=>a.map(nameOf).join('、')
+const red='#c52b25',green='#067047',blue='#103b6a',ink='#102b39'
+const svg=(s,v='0 0 100 136')=>'<svg viewBox="'+v+'" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'+s+'</svg>'
+function circle(x,y,r,c){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
+function pip(x,y,r,c){
+return '<g transform="translate('+x+' '+y+') scale('+r/20+')">'+circle(0,0,20,c)+circle(0,0,16,'#fff6d9')+circle(0,0,14.3,c)+range(8).map(i=>'<ellipse rx="1.65" ry="3.5" cy="9.5" fill="#fff9db" transform="rotate('+i*45+')"/>').join('')+circle(0,0,5.1,'#fff9db')+circle(0,0,3.4,c)+'</g>'}
+function stick(x,y,h,c,rot=0){
+return '<g transform="translate('+x+' '+y+') rotate('+rot+') scale('+Math.min(1,h/36)+' '+h/40+')"><path d="M-7-20H7L5-3Q10 0 5 3L7 20H-7L-5 3Q-10 0-5-3Z" fill="'+c+'"/><path stroke="#fff7c9" stroke-width="1.8" d="M-2-17v13m0 8v13m-4-17h12"/></g>'}
+const birdTile='<path fill="'+green+'" d="M27 111q13-17 11-30Q14 68 26 46L46 20Q67 2 79 28L92 35 74 38Q70 58 57 74l-1 32-8-17-13 32 1-22z"/><path d="M24 78Q14 62 39 41q34-23 17 10L35 76 5 119z" fill="'+blue+'" stroke="#fffee4" stroke-width="3"/><path d="M30 67 52 40M14 113 33 82M39 68 23 93" stroke="#faf5d7" stroke-width="3"/><path fill="'+red+'" d="M61 15q-8-6-22-4l11 7-23-1 20 11zM60 78q22-9 15-26zM50 113l36-23-8 14z"/>'+circle(66,27,6,'white')+circle(66,27,3,ink)
+function face(t){
+let n=t%9+1, str=''
+if(t<9)return svg('<g text-anchor="middle" font-family="STKaiti,KaiTi,Kaiti SC,serif" font-weight="bold" stroke-width="1.4"><text x="50" y="55" font-size="64" stroke="'+ink+'" fill="'+ink+'">'+num[n-1]+'</text><text x="50" y="122" font-size="76" stroke="'+red+'" fill="'+red+'">萬</text></g>')
+if(t>=27){
+if(t===33)return svg('<rect x="14" y="14" width="72" height="108" rx="3" fill="none" stroke="'+blue+'" stroke-width="8"/><path d="M23 24H77V112H23Z" stroke="'+blue+'" fill="none" stroke-width="2"/>')
+if(t===31)return svg('<path fill="'+red+'" fill-rule="evenodd" d="M42 9Q49 6 61 13L57 43 80 39 91 46 83 86 75 89 72 82 55 84Q55 119 47 129 42 125 42 85L28 86Q25 97 19 87L11 42 24 46 43 44ZM26 53 28 77 43 76 43 51ZM56 50 55 75 73 73 76 48Z"/>')
+let c=t===32?green:ink
+return svg('<text text-anchor="middle" x="50" y="97" font-family="STKaiti,KaiTi,Kaiti SC,serif" font-weight="bold" font-size="92" fill="'+c+'" stroke="'+c+'" stroke-width="2">'+'東南西北中發'[t-27]+'</text>')
+}
+let dot=t>=18
+if(n===1)return svg(dot?pip(50,68,43,green)+pip(50,68,27,red):birdTile)
+if(!dot&&n===8)return svg([0,1].map(j=>[0,1].map(i=>stick(19+i*18,42+j*52,42,green,(i?25:-25)*(j?-1:1))+stick(63+i*18,42+j*52,42,green,(i?25:-25)*(j?-1:1))).join('')).join(''))
+const pos=[,,[[50,40],[50,96]],[[25,27],[50,68],[75,109]],[[28,37],[72,37],[28,99],[72,99]],[[26,29],[74,29],[50,68],[26,107],[74,107]],[[29,26],[71,26],[29,68],[71,68],[29,110],[71,110]],[[22,19],[50,37],[78,55],[28,79],[72,79],[28,114],[72,114]],range(8).map(i=>[32+i%2*36,20+Math.floor(i/2)*32]),range(9).map(i=>[19+i%3*31,28+Math.floor(i/3)*40])][n]
+if(!dot&&n===7)pos.splice(0,7,[50,26],...[0,1].flatMap(i=>[20,50,80].map(x=>[x,i?109:68])))
+return svg(pos.map(([x,y],i)=>{
+let c=dot?[,,[blue,green],[blue,red,green],[green,blue,blue,green],[blue,green,red,green,blue],[green,green,red,red,red,red],[green,green,green,red,red,red,red],Array(8).fill(blue),[green,green,green,red,red,red,blue,blue,blue]][n][i]:((n===5&&i===2)||(n===7&&!i)||(n===9&&i%3===1)?red:green)
+return dot?pip(x,y,[,,24,19,20,20,18,15,14,14][n],c):stick(x,y,[,,48,38,47,36,35,33,29,35][n],c)
+}).join(''))
+}
+function flower(t){
+let str=nameOf(t),c=[red,green,blue,'#963b6f'][t%4]
+let sprout=range(5).map(i=>'<ellipse transform="rotate('+i*72+')" rx="7" ry="12" cy="-10" fill="'+c+'"/>').join('')
+return svg('<g transform="translate(50 32)">'+sprout+circle(0,0,6,'#fada75')+'</g><text text-anchor="middle" x="50" y="105" font-size="'+[0,58,43,30][str.length]+'" fill="'+c+'" font-family="KaiTi,serif" font-weight="bold">'+str+'</text>')
+}
+const faces=range(47).map(t=>t<34?face(t):flower(t))
+function tile(t,cls=''){return '<span role="img" aria-label="'+nameOf(t)+'" title="'+nameOf(t)+'" class="tile '+cls+'">'+faces[t]+'</span>'}
+function row(a){return a.map(t=>tile(t)).join('')}
+const feather=svg(`
+<defs>
+<linearGradient id="wing" x2=".2" y2="1"><stop stop-color="#64cba6"/><stop offset="1" stop-color="#13715f"/></linearGradient>
+<linearGradient id="chest" x2="0" y2="1"><stop stop-color="#fffef3"/><stop offset="1" stop-color="#ffdc98"/></linearGradient>
+</defs>
+<g stroke="#092f29" stroke-width="3.4" stroke-linejoin="round">
+<path fill="#f3a648" d="M64 122q-22 11-6 15l20-6 9-4 8 10q26 1 8-14"/>
+<path fill="url(#wing)" d="m43 98-30 14 14 4-12 7q32 6 44-10M101 85q16 1 31-18 9 6-2 26l-24 12"/>
+<path fill="url(#wing)" d="M25 69Q19 26 66 20L54 7q16-3 27 11Q95 0 104 8L91 21q37 8 33 50l-7 23q3 40-49 36-46-4-43-61Z"/>
+<path fill="url(#chest)" stroke="none" d="M36 71Q43 30 81 52 113 28 121 63q1 16-10 29 11 34-31 35-41 0-44-56"/>
+<path fill="url(#wing)" d="M36 76Q11 78 20 107l11-5q1 10 8 8l12-23"/>
+<path fill="#ffc257" d="m73 70 13-6 12 5-13 11Z"/>
+<path fill="none" stroke="#edb950" stroke-width="5" stroke-linecap="round" d="m57 94 6 4 5-4m9 12 6 4 6-4"/>
+<path stroke="#bf7839" stroke-width="5" stroke-linecap="round" d="m133 96 27-64"/>
+<path fill="#ffdd79" d="m161 16 4 10 10 2-8 7 1 10-9-5-10 4 3-10-7-8 11-1Z"/>
+</g>
+${[62,105].map(x=>circle(x,62,7.5,'#142a29')+circle(x-1.5,59,2.4,'white')).join('')}
+<g fill="#ffa184"><ellipse cx="52" cy="77" rx="9" ry="5"/><ellipse cx="110" cy="76" rx="8" ry="5"/></g>
+<path fill="#fff2ad" d="m47 44 5-15 7 6 9-4-1 12z" transform="rotate(-16 54 35)"/>`,'0 0 180 140')
+const corner=svg('<path d="M0 54V25h25V0h29M0 19V0h19v19H7V7h5v6M7 47V32h25V7h15" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="m37 42 5-5 5 5-5 5Z" fill="currentColor"/>','-1 -1 56 56')
+function bamboo(){
+let leaf='<path fill="currentColor" d="M0 0Q32-15 75 8 42 5 0 0Z"/>'
+let sprig='<path d="M0 0Q58-56 117-57M35-28l18-31M70-45l37 9" fill="none" stroke="currentColor" stroke-width="2"/>'+[[21,-17,-84],[32,-25,96],[39,-30,40],[50,-50,-72],[55,-38,13],[72,-45,-59],[84,-50,-26],[100,-56,12],[105,-36,33],[86,-40,74]].map(([x,y,r],i)=>'<g transform="translate('+x+','+y+') rotate('+r+') scale('+(i%3*.15+.78)+')">'+leaf+'</g>').join('')
+return svg('<path d="M-12 350Q12 214 110-5M-10 206 27-20" stroke="currentColor" stroke-width="9" fill="none"/><g transform="translate(35 174) rotate(10)">'+sprig+'</g><g transform="translate(76 66) rotate(24) scale(1.1)">'+sprig+'</g><g transform="translate(8 275) rotate(-5) scale(.7)">'+sprig+'</g>','0 0 290 350')
+}
+const frame=()=>'<div class="scene" aria-hidden="true"><div class="bamboo">'+bamboo()+'</div><div class="bamboo right">'+bamboo()+'</div>'+range(4).map(i=>'<i class="corner c'+i+'">'+corner+'</i>').join('')+'</div>'
+
+
+const stages=['认牌补花','学会组牌','摸牌出牌','碰杠算花','起胡条件','实战考验']
+const q=(title,tip,opts,ans,why,hint,hand=[],kind='choice')=>({title,tip,opts,ans,why,hint,hand,kind})
+const pick=(title,tip,opts,ans,why,hint)=>q(title,tip,opts,ans,why,hint,[],'pick')
+const cut=(title,tip,hand,t,why,hint)=>q(title,tip,hand,t,why,hint,[],'cut')
+const lessons=[
+[
+pick('哪一张是「五筒」？','麻将有万、条、筒三种数牌，每种从一到九。万看汉字，条看竹节，筒看圆圈。',[2,10,22,25,31],22,'五个圆圈就是五筒。看图案和数量就能认出筒子。','找一张有五个圆圈的牌，四个角各一个，中间还有一个。'),
+pick('哪一张是「一条」？','条子也叫索子。二条到九条可以数竹节，一条很特别，通常画成一只小鸟。',[18,0,11,9,32],9,'这只小鸟就是一条，也叫幺鸡。它能和二条、三条连在一起。','别数竹节了，这张牌上有翅膀。'),
+pick('找出「七万」','万子上面是中文数字，下面是红色的“萬”。七万和七条、七筒是三种不同的牌。',[15,6,24,7,5],6,'上面是“七”，下面是“萬”，合起来就是七万。','只看带红色“萬”的牌，再找上面的“七”。'),
+pick('苏州麻将里，哪张要「补花」？','这副苏州麻将有 152 张。万、条、筒和东南西北可以留在手里。红中、发财、白板、百搭都算花。',[17,4,18,27,32],32,'发财要亮出来，记一花，再从牌墙尾补一张。这里不能留着发财组对子。','找一找绿色的“發”，它要放进花牌区。'),
+q('补到「春」，接下来怎么做？','春夏秋冬、梅兰竹菊、老鼠、财神、猫和聚宝盆也是花牌。摸到花就亮出来，再从牌尾补。',['留下做将','继续补花','打给下家'],1,'补到普通牌才停。全副 28 张花，每张算一花，另外 124 张用来组牌。','春是花牌，手里仍然少一张。',[[35]]),
+pick('哪张可以「留在手里」？','百搭和财神在本桌都算花，不能代替别的牌。四种风牌可以留下来配对、碰、杠。',[31,34,29,44,33],29,'西风是风牌，可以继续留着。其他四张都要补花。','找出东、南、西、北中的一个。')
+],
+[
+q('哪一组是「顺子」？','同一花色、数字连续的三张牌叫顺子，例如二万、三万、四万。',[[0,1,3],[11,12,13],[3,13,23]],1,'三条、四条、五条同花色又连续。不同花色不能拼成顺子。','先排除花色不同的，再检查数字有没有跳过。'),
+q('哪一组是「刻子」？','三张完全一样的牌叫刻子。风牌不能排顺子，但可以凑成刻子。',[[27,28,29],[1,10,19],[30,30,30]],2,'三张北风是刻子。东南西虽然有顺序，但都是风牌，不能组成顺子。','三张的图案、数字和花色都要一样。'),
+q('哪一组能当「将牌」？','两张完全相同的牌是一对。用来胡牌的那一对叫将牌，也叫雀头。',[[27,27],[27,30],[3,4]],0,'两张东风是一对，可以当将。最常见的胡牌结构需要一对将。','找一对相同的风牌。'),
+q('普通胡牌需要怎样组合？','顺子、刻子、杠都算一组，统称面子。先学最常见的胡法，凑齐四组，再留一对。',['三组＋两对','四组＋一对','五组＋一对'],1,'没有杠时，3 × 4 ＋ 2 ＝ 14 张。这手牌用了两个顺子、两个刻子和一对东风。','数一数下方有几组，最后两张是将牌。',[[0,1,2],[13,14,15],[22,22,22],[8,8,8],[27,27]])
+],
+[
+q('闲家第一次轮到摸牌，先做什么？','每人先拿 13 张，庄家多一张先打。开局先补完花。没人碰杠胡时，轮到你先从牌墙拿一张。',['先打出一张','先摸一张','跳过回合'],1,'摸一张变成 14 张。不能胡或不杠，就打出一张，回到 13 张。','手里只有 13 张，要先补到 14 张。'),
+cut('摸完牌，试着「打掉孤张」','点击手牌选中，再确认打出。优先保留顺子和对子，单独一张的风牌很难和其他牌配合。',[0,1,2,5,6,7,10,11,12,21,22,28,28,29],29,'西风只能靠另一张西风成对。留住四筒、五筒，两头都能接。','找一张只出现一次的风牌。'),
+cut('保留两头都能接的牌','二三能接一或四，叫两面搭子。只差中间一张叫嵌张。孤立的一、九通常较难搭配。',[0,9,10,11,13,14,15,19,20,24,25,26,27,27],0,'打一万，留下二筒、三筒，摸到一筒或四筒就能胡。','这张万子连另一张同花色的牌都没有。')
+],
+[
+q('还没听牌，上家打「三万」怎么办？','苏州麻将可以碰、杠、胡，不能吃。即使上家打出的牌能拼成顺子，也不能拿来吃。',['吃三万','过','碰三万'],1,'只能过。顺子可以自己摸出来；如果整手已经听三万，符合起胡条件时还能接冲。','手里只有一万、二万，没法碰，而且本桌不能吃。',[[0,1]]),
+q('下家打出「东风」，想组成刻子','手里有一对，任何一家打出相同的第三张都能碰。亮出的牌不能再拆。',['吃','碰','明杠'],1,'碰东风算 1 花。碰完不摸，直接打一张。也可以选择过，保留门清机会。','两张东风加一张东风，刚好三张。',[[27,27]]),
+q('别人打出「六条」，可以开什么杠？','手里有三张相同的牌，接别人打出的第四张叫明杠。自己凑齐四张可暗杠，碰过再摸到第四张可加杠。',['暗杠','加杠','明杠'],2,'四张六条算一组。杠比刻子多用一张牌，所以要从牌墙尾补摸一张。','第四张来自别人的弃牌，你原来没有碰过。',[[14,14,14]]),
+q('刚刚杠完，下一步呢？','碰后直接出牌。杠后补摸一张，再判断能不能胡。杠也只算一个面子。',['直接出牌','补摸一张','等下家出牌'],1,'补摸后能胡就可以自摸，不能胡通常再出一张。','想一想，四张算一组会不会少一张可用的牌？',[[14,14,14,14]]),
+q('你开了「暗杠」，算几花？','万、条、筒的明杠和加杠各算 1 花，暗杠算 2 花。风牌的明杠和加杠算 3 花，暗杠算 4 花。',['1 花','2 花','4 花'],2,'四张西风是风牌暗杠，算 4 花。如果是自己攒到三张风牌，胡时暗刻算 2 花。','看看牌面，是数牌还是风牌？',[[29,29,29,29]])],
+[
+q('还差哪一张能「胡牌」？','只差一张就能胡叫听牌。手里已有三组面子和一对将，二条、四条中间缺一张。',[[2],[11],[20]],1,'三条补上缺口，二三四条成顺子。两张南风做将。','二条与四条之间还差几条？',[[0,1,2],[6,6,6],[22,23,24],[28,28],[10,12]]),
+q('这手牌在「等哪两张」？','先把三组面子和一对将放到一边。看四筒、五筒，左边能接三筒，右边也能接牌。',[[20,23],[19,23],[21,22]],0,'三筒或六筒都能凑成顺子。两面听通常比只等一种牌更容易胡。','能组成三四五筒，也能组成四五六筒。',[[1,2,3],[10,11,12],[30,30,30],[4,4],[21,22]]),
+q('已碰过，普通小胡有「三花」能怎么胡？','自己摸到叫自摸，胡别人打出的牌叫接冲。没有特殊牌型时，至少 3 花能自摸，至少 4 花能接冲。',['只能自摸','两种都行','都不能胡'],0,'三花自摸，四花冲。起胡要数自己补的花、风刻与杠的花，不把胡后的底花算进去。','别人打来的牌，要比自己摸到的多一花。'),
+q('补了 3 张花，碰了东风，能接冲吗？','你已经听牌。对家打出你要的北风。先把补花和风碰的花数加起来。',['不能胡','可以接冲'],1,'补花 3 加风碰 1，刚好 4 花。北风成对，牌型和花数都达标。','第一组东风已经碰出，给你加 1 花。',[[27,27,27],[3,4,5],[12,13,14],[21,22,23],[30]]),
+q('只补过 1 张花，没碰没杠，能胡吗？','手牌已经成型时，有花但没有碰和明杠叫小门清，暗杠也允许。门清不受普通小胡的花数限制。',['可以胡','还要两花','只能自摸'],0,'小门清可以胡。没有花牌、风碰和杠时，即使碰过数牌也能算大门清。','门清是普通起胡条件的例外。'),
+q('这手牌没有碰杠，能怎么胡？','七小对需要七个对子，不能有亮出的碰或杠。对对胡、清一色、混一色等也能免普通花数限制。',['对对胡','七小对','还不能胡'],1,'七对已经齐了。对对胡则需要四组刻子或杠，加一对将。','数数手里有几对。',[[0,0],[4,4],[10,10],[14,14],[20,20],[23,23],[29,29]])],
+[
+cut('实战第一步，打哪张能听牌？','你已碰过七万，补了 3 张花。已碰的牌不能拆。先找完整的顺子、刻子和将，再看哪一张落了单。',[1,2,3,6,6,6,11,12,13,22,23,28,28,29],29,'打掉西风，就能听四筒、七筒。手里的五筒、六筒别拆。','保留两张南风做将，五筒、六筒留着等两头。'),
+q('上家打出「四筒」，你能接冲吗？','七万已碰，只有 3 花，手里有不同花色和顺子。你等四筒、七筒，先看花数够不够。',['能胡','过，等自摸','吃四筒'],1,'数牌碰不加花，普通小胡 3 花只能自摸。上家打出四筒也不能吃。','本手没有门清等例外，接冲要 4 花。',[[6,6,6],[1,2,3],[11,12,13],[22,23],[28,28]]),
+q('你摸到「七筒」，现在怎么打？','这次是自己摸到，已有 3 花。二三四万、三个七万、三四五条、五六七筒，再加两张南风。',['打七筒','碰南风','自摸胡牌'],2,'三花自摸！四组和一对也齐了。去实战里试着独立打一局吧。','自己摸到的七筒，刚好补完最后一个顺子。',[[1,2,3],[6,6,6],[11,12,13],[22,23,24],[28,28]])]
+]
+let data={done:[],pos:[0,0],sound:true},tab='learn',lev=0,idx=0,selected=-1,state='',game=null,book=0
+try{Object.assign(data,JSON.parse(localStorage.getItem('jade-suzhou1'))||{})}catch{}
+;[lev,idx]=data.pos
+function save(){try{localStorage.setItem('jade-suzhou1',JSON.stringify(data))}catch{}}
+function go(l,i=0){lev=l;idx=i;selected=-1;state='';data.pos=[l,i];save();switchTab('learn')}
+function current(){return lessons[lev][idx]}
+function coach(label,txt,cls=''){
+return '<div class="coach '+cls+'"><div class="mascot">'+feather+'</div><div aria-live="polite"><b>'+label+'</b><div>'+txt+'</div></div></div>'
+}
+function lesson(){
+let a=current(),win=state==='yes',bad=state==='no',isCut=a.kind==='cut',isPick=a.kind==='pick',last=idx===lessons[lev].length-1,end=lev===5&&last
+let title=a.title.replace(/「(.*?)」/g,'<em>「$1」</em>')
+let feedback=win?a.why:bad?((isPick?'你选的是'+nameOf(a.opts[selected])+'。':isCut?'先别打'+nameOf(a.opts[selected])+'。':'')+a.hint):state==='hint'?a.hint:a.tip
+let steps=stages.map((s,i)=>'<button data-act="level" data-i="'+i+'" class="'+(lev===i?'active ':'')+(data.done.includes(i)?'passed':'')+'"><span>'+(data.done.includes(i)?icon('check'):i+1)+'</span>'+s+'</button>').join('<i></i>')
+let hand=a.hand.length?'<div class="groups">'+a.hand.map(g=>'<div>'+row(g)+'</div>').join('')+'</div>':''
+let options=a.opts.map((v,i)=>'<button class="answer '+(i===selected?'selected '+state:'')+'" data-act="select" data-i="'+i+'" aria-pressed="'+(i===selected)+'" '+(lev===5&&idx===0&&v===6?'disabled data-fixed=1':win?'disabled':'')+'>'+(Array.isArray(v)?row(v):typeof v==='number'?tile(v):v)+'</button>').join('')
+return `<div class="steps">${steps}</div>
+<section class="felt quiz ${a.kind} ${a.hand.length?'given':''}">${frame()}
+<div class="count"><i></i>第 ${idx+1} 题 <span>/</span> 共 ${lessons[lev].length} 题<i></i></div>
+<h1>${title}</h1>
+${hand}
+<div class="answers ${Array.isArray(a.opts[0])?'pictures':''}">${isPick?options.replace(/ title="[^"]*"/g,''):options}</div>
+<div class="actions">
+${win?'<button class="ghost" data-act="retry">'+icon('redo')+'再练一次</button><button class="gold" data-act="next">'+(end?'开始实战':last?'进入下一关':'下一题')+'</button>':'<button class="ghost" data-act="hint">'+icon('bulb')+(state==='hint'?'返回讲解':'查看提示')+'</button><button class="gold" data-act="submit" '+(selected===-1?'disabled':'')+'>'+(isCut?'确认出牌':'确认答案')+'</button>'}
+</div></section>
+${coach(win?(end?'恭喜通关！':'答对了！'):bad?'再想一想':state==='hint'?'小雀提示':'小雀课堂',feedback,win?'good':bad?'bad':'')}`
+}
+function submit(){
+if(selected<0||state==='yes')return
+let a=current(),yes=(a.kind==='choice'?selected:a.opts[selected])===a.ans
+state=yes?'yes':'no';tone(yes?'win':'err')
+if(yes){
+if(idx===lessons[lev].length-1){if(!data.done.includes(lev))data.done.push(lev);data.pos=lev===5?[5,idx]:[lev+1,0]}
+else data.pos=[lev,idx+1]
+save()}
+render()
+}
+
+
+
+
+const sortTiles=a=>a.sort((x,y)=>x-y)
+function counts(hand){let c=Array(31).fill(0);for(let t of hand)c[t]++;return c}
+function without(a,tiles){a=a.slice();for(let x of tiles){let i=a.indexOf(x);if(i===-1)throw Error('missing tile '+x);a.splice(i,1)}return a}
+function hu(hand,m=0){
+if(hand.some(t=>t>=31)||hand.length!==14-3*m)return false
+let c=counts(hand)
+if(!m&&c.every(x=>x%2===0))return true
+function meld(i){
+while(i<31&&!c[i])i++
+if(i===31)return true
+if(c[i]>=3){c[i]-=3;let yes=meld(i);c[i]+=3;if(yes)return true}
+if(i<27&&i%9<=6&&c[i+1]&&c[i+2]){
+c[i]--;c[i+1]--;c[i+2]--;let yes=meld(i);c[i]++;c[i+1]++;c[i+2]++;return yes}
+return false
+}
+for(let i=0;i<31;i++)if(c[i]>=2){c[i]-=2;let yes=meld(0);c[i]+=2;if(yes)return true}
+return false
+}
+function waits(hand,sets=[]){
+let owned=counts([...hand,...sets.flatMap(s=>s.a)])
+return range(31).filter(t=>owned[t]<4&&hu([...hand,t],sets.length))
+}
+// Search partitions into complete groups, a head, and two-tile shapes.
+function distance(hand,m=0){
+let c=counts(hand),best=m?8:6-c.reduce((a,x)=>a+(x>>1),0)
+function dfs(i,a,b,p){
+while(i<31&&!c[i])i++
+if(i===31||a===4&&p){best=Math.min(best,8-2*a-Math.min(b,4-a)-p);return}
+if(c[i]>=3){c[i]-=3;dfs(i,a+1,b,p);c[i]+=3}
+if(i<27&&i%9<=6&&c[i+1]&&c[i+2]){
+c[i]--;c[i+1]--;c[i+2]--;dfs(i,a+1,b,p);c[i]++;c[i+1]++;c[i+2]++
+}
+if(c[i]>=2){c[i]-=2;if(!p)dfs(i,a,b,1);if(a+b<4)dfs(i,a,b+1,p);c[i]+=2}
+if(i<27&&a+b<4)for(let k=1;k<=2;k++)if(i%9+k<9&&c[i+k]){
+c[i]--;c[i+k]--;dfs(i,a,b+1,p);c[i]++;c[i+k]++
+}
+let v=c[i];c[i]=0;dfs(i+1,a,b,p);c[i]=v
+}
+dfs(0,m,0,0);return best
+}
+function utility(c,t){
+let s=c[t]>1?12:0
+if(t>=27)return s
+for(let d of [-1,1,-2,2])if(t%9+d>=0&&t%9+d<=8&&c[t+d])s+=Math.abs(d)===1?6:3
+return s+Math.min(t%9,8-t%9)*.35+1
+}
+function rankCuts(h,sets,deep=false){
+let c=counts(h)
+let ranks=Array.from(new Set(h),t=>{
+let left=without(h,[t]),d=distance(left,sets.length)
+return {t,left,d,score:utility(c,t),outs:0}
+})
+let min=Math.min(...ranks.map(e=>e.d))
+if(deep){
+let seen=counts([...h,...game.r.flat(),...game.s.flat().flatMap(s=>s.a)])
+for(let x of ranks)if(x.d===min){
+if(!min){x.w=waits(x.left,sets);for(let t of x.w)x.outs+=4-seen[t]}
+else for(let i=0;i<31;i++)if(seen[i]<4&&distance([...x.left,i],sets.length)<min)x.outs+=4-seen[i]
+}}
+return ranks.sort((a,b)=>a.d-b.d||b.outs-a.outs||a.score-b.score)
+}
+function calls(g,p,t,from){
+let h=g.h[p],c=counts(h),r=[]
+if(result(g,p,[...h,t],'接冲').ok)r.push({kind:'胡',use:[],priority:3})
+if(!g.wall.length)return r
+if(c[t]>=3)r.push({kind:'明杠',use:[t,t,t],priority:2})
+if(c[t]>=2)r.push({kind:'碰',use:[t,t],priority:2})
+return r
+}
+function selfKongs(g,p){
+if(!g.wall.length)return []
+let c=counts(g.h[p])
+return range(31).filter(t=>c[t]===4||c[t]&&g.s[p].some(s=>s.kind==='碰'&&s.a[0]===t))
+}
+const players=['你','下家','对家','上家']
+function seven(h,s){return !s.length&&h.length===14&&counts(h).every(x=>x%2===0)}
+function hard(g,p,h=g.h[p]){
+let n=g.f[p].length
+for(let x of g.s[p]){
+let wind=x.a[0]>=27
+n+=x.kind==='碰'?Number(wind):(x.kind==='暗杠'?2:1)+(wind?2:0)
+}
+return n+counts(h).slice(27,31).filter(x=>x===3).length*2
+}
+function result(g,p,h,method,bonus=false){
+let s=g.s[p],closed=s.every(x=>x.kind==='暗杠'),pairs=seven(h,s),tags=[],need=method==='自摸'?3:4,n=hard(g,p,h)
+if(!hu(h,s.length))return {ok:false,formed:false,n,tags,need}
+let all=h.concat(s.flatMap(o=>o.a)),types=new Set(all.filter(t=>t<27).map(t=>Math.floor(t/9)))
+if(pairs)tags.push('七小对')
+else{
+if(!g.f[p].length&&s.every(x=>x.kind==='碰'&&x.a[0]<27))tags.push('大门清')
+else if(closed)tags.push('小门清')
+if(counts(h).every(x=>x!==1&&x!==4))tags.push('对对胡')
+if(s.length===4)tags.push('大吊车')
+}
+if(types.size===1)tags.push(all.some(t=>t>=27)?'混一色':'清一色')
+if(method==='抢杠')tags.push('抢杠')
+if(method==='自摸'&&bonus)tags.push('杠开')
+if(method==='自摸'&&g.wall.length===0)tags.push('海底捞月')
+return {ok:n>=need||tags.length>0,formed:true,n,tags,need,pairs}
+}
+function ownResult(g,p){return result(g,p,g.h[p],'自摸',g.bonus)}
+function listening(h){
+let both=[],self=[],low=[]
+for(let t of waits(h,game.s[0])){
+let hand=[...h,t]
+if(result(game,0,hand,'接冲').ok)both.push(t)
+else if(result(game,0,hand,'自摸').ok)self.push(t)
+else low.push(t)
+}
+return [both.length?'听'+names(both):'',self.length?'仅自摸 '+names(self):'',low.length?'花数不足 '+names(low):''].filter(Boolean).join(' · ')
+}
+function flowersInfo(g,p){
+let parts=['补花 '+g.f[p].length]
+for(let x of g.s[p]){
+let wind=x.a[0]>=27
+let v=x.kind==='碰'?Number(wind):(x.kind==='暗杠'?2:1)+(wind?2:0)
+if(v)parts.push(nameOf(x.a[0])+x.kind+' '+v)
+}
+let extra=counts(g.h[p]).slice(27,31).filter(x=>x===3).length*2
+if(extra)parts.push('风暗刻 '+extra)
+return parts.join(' ＋ ')
+}
+function fill(g,p,t){
+while(t>=31){
+g.f[p].push(t);logEvent(players[p]+'补花 · '+nameOf(t))
+if(!g.wall.length)return null
+t=g.wall.shift()
+}
+return t
+}
+function fresh(dealer=0){
+let wall=range(140).map(i=>i%35).concat(range(12).map(i=>i+35))
+for(let i=151;i;i--){let j=Math.floor(Math.random()*(i+1));[wall[i],wall[j]]=[wall[j],wall[i]]}
+game={h:range(4).map(()=>wall.splice(0,13)),f:range(4).map(()=>[]),s:range(4).map(()=>[]),r:range(4).map(()=>[]),wall,turn:dealer,dealer,phase:'draw',events:[],note:'',pick:-1,fast:game?.fast||false}
+let first=wall.pop()
+logEvent(players[dealer]+'坐庄，开局补花')
+for(let k=0;k<4;k++){
+let p=(dealer+k)%4
+game.h[p]=sortTiles(game.h[p].map(t=>fill(game,p,t)))
+if(!k)first=fill(game,p,first)
+}
+draw(dealer,false,first)
+}
+function logEvent(s){game.events.push(s)}
+function finish(p,why,t){
+let g=game;g.phase='end';g.win=p;g.why=why;g.note='';g.pick=-1;g.winning=t
+if(p>=0)g.outcome=result(g,p,g.h[p],why,g.bonus)
+logEvent(p===-1?'牌墙摸完，本局流局':players[p]+why+'，胡了'+nameOf(t))
+if(tab==='play')tone(!p?'win':'err')
+}
+function draw(p,kong=false,start=null){
+let g=game
+if(!g.wall.length)return finish(-1)
+g.turn=p;g.phase='turn';g.pick=-1;g.note='';g.last=null
+let raw=start??(kong?g.wall.shift():g.wall.pop())
+g.bonus=kong||raw>=31
+let t=fill(g,p,raw)
+if(t==null)return finish(-1)
+g.drawn=t;g.h[p].push(t)
+if(p&&ownResult(g,p).ok)return finish(p,'自摸',t)
+if(!p)logEvent(start!=null?'你坐庄，已补 '+g.f[0].length+' 张花':(raw>=31?'你补了'+nameOf(raw)+'，':kong?'杠后':'你')+(g.bonus?'补摸':'摸到')+nameOf(t))
+}
+function kong(p,t,passed=false){
+let g=game,add=g.s[p].find(s=>s.kind==='碰'&&s.a[0]===t)
+if(add&&!passed){
+for(let i=1;i<=3;i++){
+let a=(p+i)%4
+if(!result(g,a,[...g.h[a],t],'抢杠').ok)continue
+if(a===0){
+g.phase='offer';g.last={p,t,rob:true};g.offers=[{kind:'胡',use:[],priority:3}];g.note='对方加杠的牌正好能让你胡，可以抢杠。'
+logEvent(players[p]+'要加杠'+nameOf(t));return
+}
+return rob(a,p,t)
+}
+}
+if(add){add.kind='加杠';add.a.push(t);g.h[p]=without(g.h[p],[t])}
+else{let a=Array(4).fill(t);g.s[p].push({kind:'暗杠',a});g.h[p]=without(g.h[p],a)}
+logEvent(players[p]+(add?'加杠':'暗杠')+nameOf(t));draw(p,true)
+}
+function rob(a,p,t){
+game.h[p]=without(game.h[p],[t]);game.h[a].push(t);game.last=null;game.turn=a;finish(a,'抢杠',t)
+}
+
+function discard(p,i){
+let g=game,t=g.h[p].splice(i,1)[0];sortTiles(g.h[p])
+g.r[p].push(t);g.drawn=null;g.pick=-1;g.note='';g.last={p,t}
+logEvent(players[p]+'打出'+nameOf(t))
+let offers=[],bot=null
+for(let k=1;k<4;k++){
+let a=(p+k)%4,opts=calls(g,a,t,p)
+if(!opts.length)continue
+if(a===0){offers=opts;continue}
+let choice=opts.find(o=>o.kind==='胡'||o.kind==='明杠')
+if(!choice&&Math.random()<.63){
+let d=distance(g.h[a],g.s[a].length)
+choice=opts.find(o=>distance(without(g.h[a],o.use),g.s[a].length+1)<d)
+}
+if(choice&&(!bot||choice.priority>bot.o.priority))bot={p:a,o:choice}
+}
+if(bot)offers=offers.filter(o=>o.priority>bot.o.priority||(o.priority===bot.o.priority&&(4-p)%4<(bot.p+4-p)%4))
+g.offers=offers;g.bot=bot;g.phase=offers.length?'offer':'resolve'
+}
+function resolve(o){
+let g=game,{p,t}=g.last
+if(g.last.rob)return o?rob(0,p,t):kong(p,t,true)
+if(o)claim(0,o)
+else if(g.bot)claim(g.bot.p,g.bot.o)
+else draw((p+1)%4)
+}
+function claim(p,o){
+let g=game,{p:from,t}=g.last
+g.r[from].pop();g.turn=p;g.last=null;g.note=''
+if(o.kind==='胡'){g.h[p].push(t);return finish(p,'接冲',t)}
+g.h[p]=without(g.h[p],o.use)
+g.s[p].push({kind:o.kind,a:sortTiles([...o.use,t])})
+logEvent(players[p]+o.kind+'了'+nameOf(t))
+if(o.kind==='明杠')draw(p,true)
+else {g.phase='turn';g.pick=-1;g.drawn=null}
+}
+function auto(){
+let g=game,p=g.turn
+if(g.phase==='resolve')return resolve()
+if(!p||g.phase!=='turn')return
+let ks=g.drawn!=null&&selfKongs(g,p)
+if(ks.length)return kong(p,ks[0])
+let ranks=rankCuts(g.h[p],g.s[p]),best=ranks[0]
+if(Math.random()<.22&&ranks[1]&&ranks[1].d===best.d)best=ranks[1]
+discard(p,g.h[p].indexOf(best.t))
+}
+
+
+function breakdown(h,sets){
+if(seven(h,sets)){let sorted=sortTiles([...h]);return range(7).map(i=>sorted.slice(2*i,2*i+2))}
+function solve(a){
+if(!a.length)return []
+let t=a[0],options=[]
+if(a[2]===t)options.push([t,t,t])
+if(t<27&&t%9<=6&&a.includes(t+1)&&a.includes(t+2))options.push([t,t+1,t+2])
+for(let z of options){let rest=solve(without(a,z));if(rest)return [z,...rest]}
+}
+let a=sortTiles([...h])
+for(let t of new Set(a))if(a.indexOf(t)!==a.lastIndexOf(t)){
+let p=[t,t],ms=solve(without(a,p))
+if(ms)return [...sets.map(z=>z.a),...ms,p]
+}
+return []
+}
+
+let timer
+function playing(){return game.phase==='turn'&&game.turn===0}
+function tipPlay(){
+let g=game,h=g.h[0],s=g.s[0]
+if(g.phase==='offer'){
+let opts=g.offers
+if(opts.some(o=>o.kind==='胡'))return '牌型和起胡条件都满足，点“胡”即可。'
+if(!s.some(x=>x.kind!=='暗杠')&&hard(g,0)<3)return '建议过。你现在仍有门清机会，碰牌后普通小胡可能受花数限制。'
+let d=distance(h,s.length)
+if(!d)return '现在已经听牌。可以点“过”，保留原来的等牌。'
+let opt=opts.find(o=>distance(without(h,o.use),s.length+1)<d)
+if(opt)return '可以'+opt.kind+nameOf(g.last.t)+'，用手里这几张（'+names(opt.use)+'）先完成一组。'+(opt.kind==='明杠'?'接着系统会自动补摸。':'接下来不用摸牌，直接打出一张。')
+return '建议过。把这组亮出来暂时不能让你更接近胡牌，还会减少以后重新组牌的选择。'
+}
+if(ownResult(g,0).ok)return '已经满足苏州麻将起胡条件！点“自摸”结束这一局。'
+let r=rankCuts(h,s,true)[0];g.pick=h.indexOf(r.t)
+let c=counts(h),why=r.t>=27&&c[r.t]===1?'这张风牌落单，不能接顺子。':r.score<3?'它附近没有同花色的牌，很难连成顺子。':'这样能保留更有用的组合。'
+return '建议打'+nameOf(r.t)+'。'+(r.w?.length?listening(r.left)+'。还没亮出的相关牌最多有 '+r.outs+' 张。':why+'之后再改善 '+r.d+' 次就有机会听牌。')
+}
+function command(act,label,cls='',i=0){return '<button class="'+cls+'" data-act="'+act+'" data-i="'+i+'">'+label+'</button>'}
+function play(){
+let g=game,h=g.h[0],s=g.s[0],on=playing(),offer=g.phase==='offer',end=g.phase==='end',huNow=on&&ownResult(g,0).ok
+let wait=(!on&&!end)?listening(h):"",actions='',msg='',m=g.pick,txt=(g.events.at(-1)||'')
+let desks=[2,3,1,0].map(p=>{
+let last=g.last?.p===p
+return '<div class="seat '+(g.turn===p&&!end?'current':'')+'"><div class="person"><b>'+players[p]+'</b><small>'+(g.dealer===p?'庄家':g.h[p].length+' 张')+'</small></div><button class="flowers" data-act="flowers" data-i="'+p+'">'+(p?g.f[p].length+' 花':hard(g,0)+' 花')+'</button><div class="river">'+(g.r[p].length?'':'<small>暂无弃牌</small>')+g.r[p].map((t,i)=>tile(t,last&&i===g.r[p].length-1?'highlight':'')).join('')+'</div><div class="melds">'+g.s[p].map(x=>'<div data-kind="'+x.kind+'" title="'+x.kind+'">'+row(x.a)+'</div>').join('')+'</div></div>'
+}).join('')
+if(end){
+msg=g.win===0?'你胡了！':g.win<0?'流局':players[g.win]+'胡了'
+actions=command('new','再来一局','gold')+command('learn','回去复习','ghost')
+}else if(offer){
+msg=txt+'，要接吗？'
+actions=g.offers.map((o,i)=>command('take',o.kind,'gold',i)).join('')+command('pass','过','ghost')
+}else if(on){
+msg=huNow?'牌齐了，可以自摸！':m>=0?'已选 '+nameOf(h[m]):(g.drawn==null?'碰后不用摸牌，请出一张':txt+'，请选择一张打出')
+if(huNow)actions+=command('hu','自摸','gold')
+if(g.drawn!=null)actions+=selfKongs(g,0).map(t=>command('kong',(h.filter(v=>v===t).length===4?'暗杠':'加杠')+nameOf(t),'ghost',t)).join('')
+if(!huNow)actions+='<button class="gold" data-act="throw" '+(m<0?'disabled':'')+'>确认出牌</button>'
+}else msg=g.phase==='resolve'?txt:players[g.turn]+'正在出牌…'
+if(on||offer)actions=command('suggest',icon('bulb')+'提示','ghost')+actions
+let w=g.win; if(on&&m>=0){let check=listening(without(h,[h[m]]));if(check)msg+="，"+check}
+let show=end&&w>=0?'<div class="groups review">'+breakdown(g.h[w],g.s[w]).map(a=>'<div><div>'+row(a)+'</div><small>'+(a.length===2?(g.outcome.pairs?'对子':'将牌'):a.length===4?'杠':a[0]===a[1]?'刻子':'顺子')+'</small></div>').join('')+'</div>':''
+let info=end?(w<0?'牌墙已摸完，没有人胡牌。重新发牌再来一次吧。':txt+'。'+flowersInfo(g,w)+'，共 '+g.outcome.n+' 花。'+(g.outcome.tags.length?g.outcome.tags.join('、')+'可免普通起胡花数。':'普通小胡达到'+g.outcome.need+'花要求。')):
+g.note||(offer?'苏州麻将不能吃。碰后要直接出牌，还可能失去门清。点“过”就放弃这次机会。':on?(ownResult(g,0).formed&&!huNow?'牌型已齐，但普通自摸还差 '+(3-hard(g,0))+' 花。先出一张，争取补花或改做特殊牌型。':'你有 '+hard(g,0)+' 花。普通小胡要三花自摸、四花接冲，门清等牌型例外。点花数看明细，点提示看建议。'):'系统自动摸牌、补花。轮到你出牌或能接牌时会停下，金框标出刚打出的牌。')
+return `<div class="toolbar"><b>苏州麻将 <span>余 ${g.wall.length} 张</span></b><div>${command('record','牌局记录')}${command('speed',g.fast?'快速':'常速')}${command('restart',icon('redo')+'重开')}</div></div>
+<section class="felt game">${frame()}<div class="desks">${desks}</div>
+<div class="status" aria-live="polite">${msg} ${wait.length?'<small>'+wait+'</small>':''}</div>
+${show}
+<div class="myhand ${end&&w===0?'hidden':''}">${h.map((t,i)=>'<button data-act="choose" data-i="'+i+'" '+(!on||huNow?'disabled':'')+' class="'+(i===m?'selected ':'')+(g.drawn!=null&&i===h.length-1?'just':'')+'">'+tile(t)+'</button>').join('')}</div>
+<div class="actions">${actions}</div></section>${coach(end?'本局回顾':'小雀陪练',info)}`
+}
+function playAction(act,i){
+let g=game
+switch(act){
+case 'flowers':popup(players[i]+'的花牌','<div class="flowerlist">'+(row(g.f[i])||'还没补到花牌')+'</div><p>'+(i&&g.phase!=='end'?'已补 '+g.f[i].length+' 花。对手席位显示补花数，胡牌时再计风刻和杠。':flowersInfo(g,i)+'，合计 '+hard(g,i)+' 花。')+'</p><p>每张花牌算 1 花。数牌明杠 1 花，暗杠 2 花。风碰 1 花，风暗刻 2 花，风明杠 3 花，风暗杠 4 花。</p>');return
+case 'record':popup('牌局记录','<ol>'+g.events.map(x=>'<li>'+x+'</li>').reverse().join('')+'</ol>');return
+case 'speed':g.fast=!g.fast;break
+case 'restart':if(g.phase!=='end')return popup('重新发牌？','<p>本局进度将结束，闯关记录会保留。</p><div class="actions">'+command('close','继续本局','ghost')+command('new','重新发牌','gold')+'</div>')
+case 'new':$('dialog').close();fresh(g.win>=0?g.win:0);break
+case 'choose':if(playing()){g.pick=i;g.note='';tone('tap')}break
+case 'throw':if(playing()&&g.pick>=0){discard(0,g.pick);tone('tap')}break
+case 'pass':if(g.phase==='offer')resolve();break
+case 'take':if(g.phase==='offer')resolve(g.offers[i]);break
+case 'hu':if(playing()&&ownResult(g,0).ok)finish(0,'自摸',g.drawn);break
+case 'kong':if(playing()&&selfKongs(g,0).includes(i))kong(0,i);break
+case 'suggest':if(playing()||g.phase==='offer')g.note=tipPlay();break
+default:return
+}
+render()
+}
+function tick(){
+clearTimeout(timer)
+if(tab==='play'&&!$('dialog').open&&(game.phase==='resolve'||game.phase==='turn'&&game.turn)){
+timer=setTimeout(()=>{auto();render()},game.fast?140:game.phase==='resolve'?740:530)
+}
+}
+
+
+let ac
+function tone(type){
+if(!data.sound)return
+try{
+ac??=new AudioContext()
+if(ac.state==='suspended')ac.resume()
+let t=ac.currentTime
+for(let f of type==='win'?[690,940]:type==='tap'?[540]:[220]){
+let osc=ac.createOscillator(),v=ac.createGain()
+osc.frequency.value=f;osc.type='sine';osc.frequency.exponentialRampToValueAtTime(f*(type==='tap'?.35:.85),t+.06)
+v.gain.setValueAtTime(.09,t);v.gain.exponentialRampToValueAtTime(.0001,t+(type==='tap'?.05:.24))
+osc.connect(v);v.connect(ac.destination);osc.start(t);osc.stop(t+.25);t+=.09}
+}catch{}
+}
+function header(){
+$('head').innerHTML='<div class="bar"><div class="brand">'+tile(32)+'雀学堂<small>苏州麻将</small></div><nav>'+[['learn','新手闯关'],['play','实战练习'],['atlas','牌型图鉴']].map(([k,t])=>command(k,icon(k)+t,tab===k?'active':'')).join('')+'</nav><div class="tools"><button aria-label="'+(data.sound?'关闭音效':'开启音效')+'" title="'+(data.sound?'关闭音效':'开启音效')+'" data-act="audio">'+icon(data.sound?'sound':'mute')+'</button><button data-act="help" title="玩法说明" aria-label="玩法说明">'+icon('help')+'</button></div></div>'
+}
+const refs=[
+['万子','红色“萬”上方是数字。',range(9)],
+['条子','数竹节，一条是小鸟。',range(9).map(i=>i+9)],
+['筒子','数圆圈，也叫饼子。',range(9).map(i=>i+18)],
+['风牌','东南西北每种 4 张，可碰可杠，不能排顺子。',range(4).map(i=>i+27)],
+['花牌','中发白和百搭各 4 张，都要补花。',[31,32,33,34]],
+['四季与四君子','每种 1 张。补到花牌就继续补。',range(8).map(i=>i+35)],
+['其他花牌','每种 1 张。财神不是万能牌。',[43,44,45,46]]
+]
+function atlas(){
+return '<div class="toolbar"><b>牌型图鉴</b><div>'+command('book','全副 152 张',!book?'on':'',0)+command('book','组合与胡牌',book?'on':'',1)+'</div></div><section class="felt atlas">'+frame()+(book?
+[['顺子','同一花色、连续的三张数牌。本桌不能吃，自己摸到可以组成顺子。',[11,12,13]],['刻子','三张完全相同的牌。接别人打出的第三张叫碰。碰风牌算 1 花。',[29,29,29]],['杠','四张相同的牌开杠后算一组，需要再补摸一张。',[24,24,24,24]],['对子','两张完全相同的牌。用来胡牌的那一对称为将。',[27,27]]].map(([a,b,c])=>'<div class="combo"><div>'+row(c)+'</div><article><b>'+a+'</b><p>'+b+'</p></article></div>').join('')+'<h3>普通胡牌 · 四组面子 ＋ 一对将</h3><div class="groups">'+[[1,2,3],[9,10,11],[22,22,22],[30,30,30],[28,28]].map(a=>'<div>'+row(a)+'</div>').join('')+'</div><h3>苏州麻将起胡条件</h3><p>普通小胡至少三花自摸、四花接冲。门清、七小对、对对胡、清一色、混一色等可免花数限制。点击右上角问号查看完整说明。</p>':
+refs.map(([a,b,c])=>'<div class="reference"><h3>'+a+'<small>'+b+'</small></h3><div>'+c.map(t=>'<div>'+tile(t)+nameOf(t)+'</div>').join('')+'</div></div>').join(''))+'</section>'
+}
+function popup(title,html){
+clearTimeout(timer)
+$('dialog').innerHTML='<button aria-label="关闭" data-act="close">'+icon('close')+'</button><h2>'+title+'</h2>'+html
+$('dialog').showModal();$('dialog').scrollTop=0
+}
+function help(){
+popup('苏州麻将 · 152 张版',`<h3>认牌和补花</h3><p>万、条、筒各 36 张，东南西北各 4 张。其余 28 张都要亮出补花，每张 1 花。中发白、百搭、财神也要补。开局和摸牌都自动从牌尾补，直到拿到能用的牌。点击各家花数可以看花牌。</p>
+<h3>摸打与碰杠</h3><p>第一局你坐庄，14 张先打，之后赢家坐庄。闲家 13 张，轮到时摸一张再打一张。不能吃，能碰能杠。碰后直接出牌，杠后从牌尾补牌。自己凑四张可暗杠，碰后再摸到第四张可加杠。加杠时别人能胡这张就可抢杠。</p>
+<h3>普通小胡</h3><p>四组顺子、刻子或杠和一对将。自己摸到至少 3 花，接别人打的牌至少 4 花。数牌明杠或加杠 1 花，暗杠 2 花。风碰 1 花，手里三张相同的风牌算 2 花，风明杠或加杠 3 花，风暗杠 4 花。加杠替换原碰，不重复算。自己的花数计入当前风暗刻，对手只显示已补花牌。</p>
+<h3>哪些情况可以免花数限制</h3><p>大门清指没补花、没有风碰和杠，可以碰数牌。小门清指有花，没碰过也没明杠，可以有暗杠。</p><p>七小对是没碰杠的七个对子，四张相同可作两对。对对胡用四组刻子或杠加一对。清一色全为同一种数牌花色，混一色是同一种花色加风牌。</p><p>大吊车是四组已经碰杠，单等一张配将。杠开指杠牌或补花后补到胡牌张。抢杠、海底捞月也免普通起胡花数。</p>
+<h3>练习约定</h3><p>胡优先于碰杠，按顺位取一人胡。最后摸完仅能胡。暗杠展示牌面。只练起胡花数，不做连庄翻倍、豹子、滴零和输赢结算。不同牌桌约定可能有差别。</p>
+<p>点击关卡可重练，进度保存在本浏览器。规则参考 <a href="https://suzhoumj.uc55.com/Rule/Detail/201804_000288.html" target="_blank" rel="noopener">唐人游</a> 和 <a href="https://m.tcy365.com/news/d26939.html" target="_blank" rel="noopener">同城游</a>。</p>`)
+
+}
+function render(){header();$('app').innerHTML=tab==='learn'?lesson():tab==='play'?play():atlas();tick()}
+function switchTab(t){tab=t;if(t==='play'&&!game)fresh();render();window.scrollTo(0,0)}
+$('dialog').addEventListener('close',tick)
+document.addEventListener('click',e=>{
+let b=e.target.closest('button');if(!b||b.disabled)return
+let a=b.dataset.act,i=Number(b.dataset.i)
+switch(a){
+case 'learn':case 'play':case 'atlas':return switchTab(a)
+case 'level':return go(i)
+case 'book':book=i;break
+case 'help':return help()
+case 'close':return $('dialog').close()
+case 'audio':data.sound=!data.sound;save();header();tone('tap');return
+case 'select':if(state!=='yes'){selected=i;state='';tone('tap')}break
+case 'hint':state=state==='hint'?'':'hint';break
+case 'submit':return submit()
+case 'retry':selected=-1;state='';break
+case 'next':if(idx+1<lessons[lev].length)return go(lev,idx+1)
+if(lev===5){if(game?.phase==='end')game=null;return switchTab('play')}
+return go(lev+1)
+default:return playAction(a,i)
+}
+render()
+})
+render()
+</script></body></html>
