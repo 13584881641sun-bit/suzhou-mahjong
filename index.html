@@ -1936,10 +1936,13 @@ function openPeer(r,attempt){
       clearTimeout(r.openTimer)
       r.peer=null
       peer.destroy()
-      if(attempt>=2)return endRoom('联机服务暂时无法连接，请稍后再试。')
+      if(attempt>=7)return endRoom('联机服务暂时无法连接，请稍后再试。')
+      r.dialAttempt=attempt+1
+      renderRoom()
+      const pause=Math.min(4100,650*Math.pow(1.62,attempt))+Math.random()*240
       r.openTimer=setTimeout(()=>{
         if(room===r)openPeer(r,attempt+1)
-      },650)
+      },pause)
     }
     r.openTimer=setTimeout(retryOpen,8000)
     peer.on('open',()=>{
@@ -2052,7 +2055,7 @@ function renderRoom(){
   header()
   if(!room){$('app').innerHTML=roomHome();return}
   if(room.status!=='ready'){
-    $('app').innerHTML=`<section class="felt roomHome">${frame()}<h1>${room.status==='retry'?'正在重新连接…':'正在连接牌桌…'}</h1><p>房间 ${room.code}</p>${command('cancelConnect','取消','ghost')}</section>`
+    $('app').innerHTML=`<section class="felt roomHome">${frame()}<h1>${room.status==='retry'?'正在重新连接…':room.dialAttempt?'正在重试连接 · '+room.dialAttempt+'/7':'正在连接牌桌…'}</h1><p>房间 ${room.code}</p>${command('cancelConnect','取消','ghost')}</section>`
     return
   }
   $('app').innerHTML=(room.host&&room.signalLost?'<p>邀请服务正在重连，已入座玩家可继续对局。</p>':'')+
@@ -2064,7 +2067,7 @@ function renderRoom(){
 }
 function copyInvite(){
   const invitation=location.protocol==='file:'?'https://13584881641sun-bit.github.io/suzhou-mahjong/':location.origin+location.pathname
-  const url=invitation+'?v=parlor1#room='+room.code
+  const url=invitation+'?v=parlor2#room='+room.code
   const label=document.querySelector('[data-act="invite"]')
   const previous=label.innerHTML
   const fallback=()=>{ popup('复制下面的邀请链接','<input id="shareInput" readonly value="'+plain(url)+'">');$('shareInput').select() }
