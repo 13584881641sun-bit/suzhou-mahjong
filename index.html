@@ -957,6 +957,145 @@ body.onTable[data-desk="2"] :is(.game,.diceOpening){background-position:15% cent
 .advanced .clockline~.proGame #sceneFrame{height:clamp(160px,calc(100dvh - 227px),320px)}
 .advanced .game.proGame:has(.review) .actions{grid-column:1/-1;margin:10px auto}
 }
+.homePage{--hallWidth:min(1410px,91.5vw)}
+.homePage main{display:grid;grid-template-columns:minmax(0,1fr) clamp(208px,18vw,262px);gap:var(--hallGap);align-items:stretch}
+.hallMain{min-width:0}.hallBanner{aspect-ratio:2.84}
+.hallBanner:before{position:absolute;content:"";inset:0;background:linear-gradient(90deg,#10352ff5,#153d36ce 24%,#1d433a60 46%,transparent 67%);z-index:-1}
+#hallPet{position:absolute;inset:0;z-index:-2}
+#hallPet canvas,#wardrobeStage canvas{display:block;width:100%;height:100%}
+#hallPet.rendered~img{display:none}
+.hallBanner .petWear{position:absolute;bottom:6%;right:2.3%;font-size:14px;font-weight:600;color:#fffbeb;background:#112f28bc;backdrop-filter:blur(10px);padding:7px 15px;border:1px solid #fff5;border-radius:22px}
+.hallBanner .petWear:before{content:'';position:absolute;width:18vw;height:15vw;bottom:6px;right:6vw}
+.hallIntro h1{font-size:clamp(42px,5.2vw,82px)}
+.hallIntro{left:6%}
+.hallPlayer{margin-right:8px}
+#rankBoard{display:flex;flex-direction:column;gap:16px;padding:20px 17px;background:linear-gradient(163deg,#ffffff0d,#e9d2aa04);border:1px solid #e1dfbb2a;border-radius:var(--hallRadius);min-height:0;overflow:hidden}
+.rankLabel,.rankEntry,.openDM,.keepStatus,.stageLabels,.purchaseRow,.styleLinks,.shopTabs,.ensembles,.wardrobeCats,.outfitItems button,.messageLine,#lounge header,#dmForm,.threadName{display:flex;align-items:center}
+.rankLabel{justify-content:space-between;color:#ffefd6;letter-spacing:.09em;border-bottom:1px solid #fcf5d126;padding:0 1px 14px}
+.rankLabel strong{font:700 19px 'Songti SC',SimSun,serif}
+.rankLabel button{border-radius:50%;width:26px;height:26px;border:1px solid #cfdfc855}
+.rankRows{min-height:0;flex:1;overflow:auto;scrollbar-width:thin;height:0}
+.rankEntry{width:100%;gap:9px;text-align:left;justify-content:flex-start;--avatarSize:38px;padding:11px 4px;border-bottom:1px solid #c1ddcc1a;font-size:14px}
+.rankEntry.me{background:#f2dfac0e;border:0;border-radius:10px;color:#f3d9a9}
+.rankEntry em{font:italic 15px Georgia;color:#d8caa4}
+.rankEntry small,.rankEntry b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rankEntry small{font-size:12px;color:#bbd4cd;margin-top:3px}
+.rankEntry span:not(.portrait,.pic){min-width:0}
+.rankEntry>i{margin-left:auto;min-width:6px;height:6px;background:#789189;border-radius:50%}.rankEntry>i.online{background:#b1dfb0}
+.rankEmpty,.rankNote,.keepStatus{color:#acc5bc;font-size:13px}.rankEmpty button{color:#f4d9ab}
+.rankEmpty{margin-top:-7px;line-height:1.8}
+.openDM{position:fixed;left:0;top:43%;height:80px;width:36px;background:#315c50ef;border:1px solid #e2e9cf52;border-left:0;border-radius:0 16px 16px 0;box-shadow:0 5px 15px #0002;z-index:5}
+.openDM .friendDot{top:-4px;right:-5px}
+#lounge{padding:0;margin:auto auto auto 0;inset:0 auto 0 0;background:#172d28;height:min(760px,92dvh);width:min(690px,94vw);max-height:94dvh;overflow:hidden;color:#e7f1e8;border-radius:0 23px 23px 0;border:1px solid #d9d2b949}
+#lounge[open]{display:flex;flex-direction:column;animation:slideTalk .26s ease-out}
+@keyframes slideTalk{from{transform:translateX(-94%);opacity:.3}}
+#lounge header{background:none;padding:19px 24px;border-bottom:1px solid #ccdaca30;gap:20px;color:#f7eacd}
+#lounge header strong{font-size:20px;margin-right:auto}
+#lounge header button{font-size:14px}
+.dmEmpty{text-align:center;margin:auto 12px}.dmEmpty>.ico{width:54px;height:54px;color:#9cbfb1}
+.chatSide{display:grid;grid-template-columns:176px 1fr;min-height:0;flex:1}
+#dmList{position:static;display:flex;flex-direction:column;height:100%;width:auto;transform:none;align-items:stretch;justify-content:flex-start;overflow:auto;margin:0;gap:5px;padding:12px 7px;background:#12241f}
+#dmList button{--avatarSize:40px;justify-content:flex-start;font-size:14px;padding:12px 8px;height:auto;white-space:nowrap;text-align:left;border-radius:10px}
+#dmList button[aria-pressed=true]{background:#385049;color:#fff6e0}
+#dmList small{display:block;font-size:11px;color:#acc7b8}
+#dmList button>i{color:#ffce94;margin-left:auto}
+.thread{display:flex;flex-direction:column;min-height:0;min-width:0}
+.threadName{padding:14px 18px;font-size:13px;color:#b4c5bb;border-bottom:1px solid #a8cab722;flex-wrap:wrap}
+.threadName strong{color:#fff6e0;font-size:16px}.threadName small{margin-left:auto}
+#dmLines{padding:10px 15px;overflow-y:auto;min-height:0;flex:1;scrollbar-width:thin}
+.messageLine{gap:10px;align-items:flex-start;margin:18px 0;--avatarSize:39px}
+.messageLine>div{max-width:74%;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.messageLine.own{flex-direction:row-reverse}.messageLine.own>div{align-items:flex-end}
+.messageLine small{font-size:11px;color:#99b7ac}
+.messageLine>div>span:not(.sticker){display:block;background:#efeada;color:#233b32;padding:9px 13px;border-radius:3px 14px 14px;overflow-wrap:anywhere;font-size:15px;white-space:pre-wrap}
+.messageLine.own>div>span:not(.sticker){background:#bbdfcc;border-radius:14px 3px 14px 14px}
+#dmForm{padding:10px 14px;gap:9px;background:#7fc49d0f}
+#dmForm input,.manager input{flex:1;min-width:0;border:1px solid #fff3;border-radius:12px;background:#0f211d;color:#ecf2e9;height:42px;font-size:16px;padding:0 12px}
+#dmForm button{flex:none}#dmForm button:first-child{font-size:25px}#dmForm .primaryBtn{font-size:14px;padding:10px}
+#dmTray:not([hidden]){display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px;max-height:39%;overflow:auto}
+#dmTray .sticker img{width:min(58px,12vw)}
+#dmAlert,#unlockResult{color:#edbc91;font-size:13px;text-align:center}
+.shopTabs{gap:24px;border-bottom:1px solid #fff2;margin:0 0 17px;color:#aec6bb}
+.shopTabs button{padding-bottom:10px;font-weight:500;font-size:15px}
+.shopTabs .active{color:#fff1ce;border-bottom:2px solid #e5c385}
+.exitFree{margin-left:auto;font-size:12px!important;color:#dfc38d}
+.styleLinks{gap:12px;margin:17px auto}
+.styleLinks button,.ensembles button,.stageLabels button{border:1px solid #dcebd836;border-radius:12px;color:#dce9db;font-size:14px;padding:8px 14px}
+.styleLinks button{flex:1;background:#91baa314}
+.keepStatus{gap:12px;justify-content:space-between;margin:16px 0}
+.manager{padding:10px 0;border-top:1px solid #f3e6cd1c;font-size:13px;color:#bccfc7}
+.manager summary{cursor:pointer}.manager .line{display:flex}.manager .line button{flex:none}
+.fitting{display:grid;grid-template-columns:1fr 1.05fr;gap:22px;min-height:375px}
+.dressPanel{position:relative;overflow:hidden;border-radius:17px;background:radial-gradient(ellipse at 45% 44%,#fcf4d9,#c2cdb5 64%,#8bada0)}
+.dressView{position:absolute;inset:0;display:grid;place-items:center;cursor:grab;color:#355148}
+.dressView canvas{position:absolute;inset:0;touch-action:none}.dressView.rendered small{display:none}
+.stageLabels{justify-content:space-between;position:absolute;top:10px;left:10px;right:10px;pointer-events:none}
+.stageLabels span,.stageLabels button,.stageCaption{font-size:12px;background:#173b33c4;color:#f8f1dc;border-radius:27px;padding:6px 11px}
+.stageLabels button{pointer-events:auto}.stageCaption{position:absolute;bottom:11px;left:50%;transform:translateX(-50%);white-space:nowrap;pointer-events:none}
+.fitActions{display:flex;flex-direction:column;gap:12px;min-width:0}
+.ensembles,.wardrobeCats{gap:6px;flex-wrap:wrap}
+.ensembles button{font-size:12px;padding:7px 8px;border-radius:8px}
+.ensembles button[aria-pressed=true]{color:#f7daa8;border-color:#d4b780}
+.wardrobeCats button{font-size:14px;color:#b6cfc3;padding:6px 11px;border-radius:26px}
+.wardrobeCats button.active{background:#d0e0cf;color:#153e34}
+.outfitItems{display:grid;grid-template-columns:1fr 1fr;gap:7px;flex:1}
+.outfitItems button{display:grid;grid-template-columns:auto 1fr;gap:4px 9px;justify-items:start;align-content:center;color:#e5e7dc;border-radius:12px;border:1px solid #9bc6af30;background:#253b35;padding:11px 9px;font-size:14px;text-align:left}
+.outfitItems button[aria-pressed=true]{background:#344d43;border-color:#d7c391;color:#fff0ce}
+.outfitItems small{font-size:12px;color:#bed6c7}
+.dye{grid-row:span 2;width:22px;height:22px;border-radius:50%;background:#b8d29b;border:1px solid #fff7;box-shadow:inset 2px 2px 5px #fff4}
+.dye1{background:linear-gradient(155deg,#fbedd3 49%,#618979 50%)}.dye2{background:linear-gradient(155deg,#ad744f 49%,#395571 50%)}.dye3{background:linear-gradient(155deg,#dfac9b 48%,#a0483d 50%)}
+.interior .dye0{background:#7fa297}.interior .dye1{background:#4e6377}.interior .dye2{background:#af5941}
+.purchaseRow{gap:8px;justify-content:space-between}.purchaseRow>div{display:grid;font-size:14px}.purchaseRow small,.confirmList{color:#bbcfc5;font-size:13px}
+.purchaseRow button:disabled{background:#40534e;color:#bacac2}.confirmList button{color:#f2dba9}
+.propBar{display:inline-flex;align-items:center;gap:8px;background:#0927219c;border:1px solid #e9d8a639;border-radius:11px;padding:0 9px}
+.propBar small{color:#b5cec2}.propBar i{color:#e4cf9a;font-style:normal;font-size:12px}
+.propBar .enabledReader{color:#ebce87}
+.vantage{position:absolute;z-index:5;bottom:14px;left:14px}
+.vantage button,#mvpBadge button{color:#fff9df;background:#102e28d9;border-radius:11px;font-size:14px;border:1px solid #fff3;padding:10px 15px}
+.tourMenu{position:absolute;left:0;bottom:114%;white-space:nowrap;display:grid;gap:4px}
+.tourMenu[hidden],.shuffling .vantage,.celebrate .vantage,.celebrate .cameraBar,.touring .birdTag,.celebrate .birdTag,.celebrate .tableSpeech,.celebrate #washPhase{display:none}
+#mvpBadge{display:none}
+.celebrate #mvpBadge{display:flex;position:absolute;bottom:5%;width:100%;justify-content:center;align-items:center;gap:12px;padding:12px 0;color:#fff6d3;text-shadow:0 2px 3px #0007;background:linear-gradient(90deg,transparent 10%,#122e28ba 44%,#122e28ba 56%,transparent 90%);animation:sayHi .4s .62s both}
+#mvpBadge em{font:italic bold 25px Georgia;color:#ffdc8f}
+#mvpBadge b{font-size:20px}
+#mvpBadge button{padding:6px 11px}
+@media(max-width:1120px){.homePage{--hallWidth:92vw}.openDM{width:27px}.doorPicture{height:12.2vw}.doorCopy strong{font-size:19px}.doorCopy small{font-size:11px}.doorGo{width:21px}.hallRules button{padding:7px 11px}.hallBanner{aspect-ratio:2.41}.propBar small{display:none}}
+@media(max-width:955px){.homePage{--hallWidth:91vw}.homePage main{grid-template-columns:minmax(0,1fr) 183px}.homePage .fourDoors{grid-template-columns:1fr 1fr}.hallBanner{aspect-ratio:2.09}.hallIntro h1{font-size:5vw}.doorPicture{height:14vw}.doorCopy strong{font-size:20px}.rankEntry{gap:6px;--avatarSize:30px}#rankBoard{padding:14px 10px}.hallIntro{gap:17px}}
+@media(max-width:740px){
+.homePage{--hallWidth:92vw}.homePage main{display:block}.hallBanner{aspect-ratio:2.04}.hallIntro h1{font-size:9vw}.hallIntro{gap:14px}.hallBanner .petWear{font-size:12px;padding:5px 10px}
+.hallActions .quickWear{display:none}.openDM{width:23px;height:64px;top:41%}
+#rankBoard{margin-top:14px;max-height:345px;gap:9px;padding:15px}.rankRows{flex:auto;height:auto}.rankEmpty{display:flex;gap:10px;font-size:12px;align-items:center;justify-content:space-between}.rankEmpty button{white-space:nowrap}
+.doorPicture{height:26vw}.doorCopy strong{font-size:19px}.hallRules button{font-size:12px;padding:7px 8px}
+.shopTabs{gap:13px;flex-wrap:wrap;margin-bottom:12px}.shopTabs button{font-size:14px}
+.fitting{display:flex;flex-direction:column;gap:10px}.dressPanel{height:clamp(170px,30dvh,260px)}.fitActions{gap:8px}.outfitItems{gap:5px}
+.ensembles,.wardrobeCats{justify-content:space-between;gap:4px}
+.ensembles button{padding:6px;font-size:11px}
+.wardrobeCats button{font-size:13px;padding:5px 7px}
+.outfitItems button{padding:6px 7px;font-size:13px}.dye{width:17px;height:17px}
+.purchaseRow button{font-size:13px}
+.stageCaption{font-size:10px;bottom:6px;padding:4px 8px}
+.chatSide{grid-template-columns:78px minmax(0,1fr)}#dmList button{flex-direction:column;gap:4px;--avatarSize:39px;font-size:11px;text-align:center;padding:8px 2px}
+#dmList button span:not(.pic,.portrait){max-width:63px;overflow:hidden;text-overflow:ellipsis}#dmList small{display:none}
+.threadName{font-size:12px;padding:12px}.threadName small{display:none}
+.messageLine{--avatarSize:32px;gap:7px}.messageLine>div>span:not(.sticker){font-size:14px}
+#dmForm{padding:6px;gap:5px}#dmForm input{font-size:14px;padding:0 6px}
+.vantage{bottom:8px;left:8px}.vantage button{font-size:12px;padding:9px 10px}
+.propBar{padding:0 6px;gap:0}.propBar button{font-size:12px;height:29px}.propBar i{font-size:11px}
+#mvpBadge{font-size:12px}#mvpBadge em{font-size:18px}#mvpBadge b{font-size:15px}
+}
+@media(max-width:420px){.tableCommands{gap:7px}.propBar i{max-width:38px}.hallRules button{font-size:11px}.hallIntro{left:4%}.styleLinks button{font-size:13px}}
+@media(max-width:370px){.propBar .enabledReader{font-size:12px}.propBar .enabledReader:after{display:none}.propBar i{font-size:10px}.tableCommands{gap:5px}}
+
+#dmList{order:0;grid-column:1;grid-row:1;min-height:0}
+.thread{grid-column:2;grid-row:1}
+#lounge .primaryBtn{background:#bcdacb;color:#18352d;border-radius:10px;padding:9px 13px}
+#lounge .messageLine .sticker img{height:auto}
+.wardrobeCats button.active:hover{color:#21473d}
+@media(min-width:1024px){.rankEntry:hover{background:#ffffff0a}}
+@media(max-width:740px){#dmForm .primaryBtn{font-size:13px;padding:10px 7px}.propBar button{white-space:nowrap}}
+@media(max-width:500px){.chatSide{grid-template-columns:72px minmax(0,1fr)}#lounge{width:98vw;max-width:98vw}#dmList{gap:3px;padding:7px 4px}#dmList button>i{position:absolute;top:0;right:2px}}
+@media(max-width:840px) and (orientation:landscape){.homePage main{padding-left:6px}.openDM{width:25px}}
+
 </style><body><header id="head"></header><main id="app"></main><dialog id="dialog"></dialog><dialog id="club"><div id="clubBar"></div><div id="clubView"></div></dialog><script>/*Copyright (c) 2015 Michelle Bu and Eric Zhang, http://peerjs.com
 
 (The MIT License)
@@ -2067,7 +2206,7 @@ function renderRoom(){
 }
 function copyInvite(){
   const invitation=location.protocol==='file:'?'https://13584881641sun-bit.github.io/suzhou-mahjong/':location.origin+location.pathname
-  const url=invitation+'?v=parlor2#room='+room.code
+  const url=invitation+'?v=canal4#room='+room.code
   const label=document.querySelector('[data-act="invite"]')
   const previous=label.innerHTML
   const fallback=()=>{ popup('复制下面的邀请链接','<input id="shareInput" readonly value="'+plain(url)+'">');$('shareInput').select() }
@@ -2323,6 +2462,18 @@ const socialAPI=(()=>{
   const requestTo=action=>async id=>call(action,{to:formatID(id)})
   return Object.freeze({
     available,
+    async perks(pin){
+     const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000)
+     try{
+       const res=await fetch(endpoint.replace(/mj_club$/,'mj_outfit_key'),{
+        method:'POST',cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',
+        headers:{'Content-Type':'application/json',apikey:'sb_publishable_J6m_sL_tex8f3SI6ad0eFg_SnIpycPo'},
+        body:JSON.stringify({pin}),signal:controller.signal
+       })
+       if(!res.ok)throw Error('验证失败')
+       return await res.json()
+     }finally{clearTimeout(timeout)}
+    },
     get id(){return current?.id||''},
     get code(){return current?.code||''},
     async register(id,profile){
@@ -2392,8 +2543,8 @@ function labelBadge(n){
  n=validStyle(n)
  return '<span class="sLabel lab'+n+'">'+['','☾','◒','❧','✧'][n]+' '+swatches[n][4]+'</span>'
 }
-function cleanLook(a){return {avatar:avatarIndex(a?.avatar),frame:validStyle(a?.frame),title:validStyle(a?.title),fx:validStyle(a?.fx)}}
-function myLook(){return cleanLook({...profile.wear,avatar:profile.avatar})}
+function cleanLook(a){return {...outfitFor(a),avatar:avatarIndex(a?.avatar),frame:validStyle(a?.frame),title:validStyle(a?.title),fx:validStyle(a?.fx)}}
+function myLook(){return cleanLook({...wearing(),avatar:profile.avatar})}
 function peerLook(m,p){return !p?myLook():m?.online?cleanLook(m.look):cleanLook({avatar:[0,1,4,7][p]})}
 function seatPortrait(p,lobby=false){
  let a=peerLook(room?.publicSeats?.[(room.seat+p)%4],p)
@@ -2401,7 +2552,7 @@ function seatPortrait(p,lobby=false){
 }
 function peerTitle(m,p){return labelBadge(peerLook(m,(p+4-room.seat)%4).title)}
 function applyLook(){
- const e=profile.wear,b=document.body
+ const e=wearing(),b=document.body
  b.dataset.desk=e.table;b.dataset.piece=e.tiles
  b.classList.toggle('onTable',tab==='play'||tab==='room'&&!!game)
  b.style.setProperty('--art',scenes[e.table]);b.style.setProperty('--deep',swatches[e.table][5]);b.style.setProperty('--ice',swatches[e.table][7])
@@ -2443,13 +2594,13 @@ function coverSwatch(index){
 }
 function coverPreview(x){
  const p=profile
- return '<div class="coverPreview" style="--art:'+profileArt(x.i)+'">'+renderPortrait(p.avatar,p.wear.frame)+'<b>'+plain(p.name)+'</b></div>'
+ return '<div class="coverPreview" style="--art:'+profileArt(x.i)+'">'+renderPortrait(p.avatar,wearing().frame)+'<b>'+plain(p.name)+'</b></div>'
 }
 function profileBanner(p){
- const cover=profileCovers[p.wear.cover]||profileCovers[0]
+ const cover=profileCovers[wearing().cover]||profileCovers[0]
  return `<section class="identity coverIdentity" style="--art:${profileArt(cover.i)}">
-  ${cc('edit',renderPortrait(p.avatar,p.wear.frame),'profileFace','aria-label="更换头像"')}
-  <div class="identityInfo"><div><strong>${plain(p.name)}</strong> ${labelBadge(p.wear.title)}</div>
+  ${cc('edit',renderPortrait(p.avatar,wearing().frame),'profileFace','aria-label="更换头像"')}
+  <div class="identityInfo"><div><strong>${plain(p.name)}</strong> ${labelBadge(wearing().title)}</div>
    ${cc('friends',socialAPI.id?'ID　'+plain(socialAPI.id):'设置唯一 ID　›','idHint')}
   </div>
   <div class="identityButtons">${cc('edit','编辑资料','coverControl')}${cc('lockercover','换背景','coverControl')}</div>
@@ -2468,7 +2619,7 @@ function profileBanner(p){
  document.documentElement.style.setProperty("--cover"+i,'url("'+url+'")')
 })
 function coverFeature(x,list,on,need,label){
- const infoText=t=>profile.wear.cover===t.i?'使用中':!t.price?'免费':owns(t)?'已拥有':coin(t.price)
+ const infoText=t=>wearing().cover===t.i?'使用中':!t.price?'免费':owns(t)?'已拥有':coin(t.price)
  return `<div class="coverShop">
  ${coverPreview(x)}
  <div class="coverDetails">
@@ -2480,9 +2631,126 @@ function coverFeature(x,list,on,need,label){
  </div>`
 }
 
+// Items use the same persistent inventory as the classic table skins.
+const fashion={
+ plumage:['羽色','原生羽色','青瓷羽','栗壳羽','桃雾羽',920,1340,1760],
+ hat:['帽子','不戴帽子','烟雨竹笠','邮差便帽','山茶贝雷帽',660,880,1100],
+ shirt:['上衣','不穿上衣','月白盘扣衫','海风条纹衫','奶油领结衫',520,740,980],
+ eyes:['眼睛','墨色圆眼','琥珀流光','雨后晴蓝','玫瑰星瞳',520,710,890],
+ mask:['口罩','不戴口罩','水纹青纱','藏蓝信封','杏粉小花',320,430,550],
+ stud:['耳饰','不戴耳饰','垂玉','银星','山茶珍珠',350,490,620],
+ pants:['裤子','不穿裤子','墨青灯笼裤','栗色工装裤','蓝莓背带裤',480,560,720],
+ coat:['外套','脱下外套','烟青绣褂','邮差夹克','赤陶画家衫',1060,1310,1580]
+}
+const furniture={
+ tea:['茶席','青瓷清茗','霁蓝金缮','朱泥听泉',1480,2150],
+ screen:['屏风','圆月疏棂','冰裂纹窗','海棠花影',1720,2580],
+ rug:['地毯','松青素圈','云水回纹','桂花团锦',920,1360]
+}
+const wardrobeCatalog={...fashion,...furniture},wearKeys=Object.keys(wardrobeCatalog)
+for(const [cat,entry] of Object.entries(wardrobeCatalog)){
+ const n=fashion[cat]?4:3
+ for(let i=0;i<n;i++)collection.push({id:cat+i,cat,i,name:entry[i+1],price:i?entry[i+n]:0})
+}
+const styleNames=['素羽','水巷茶客','台北邮差','山茶小画家']
+const fashionKeys=Object.keys(fashion),decorKeys=Object.keys(furniture)
+const outfitFor=look=>Object.fromEntries(wearKeys.map(k=>[k,Number.isInteger(look?.[k])&&look[k]>=0&&look[k]<=(fashion[k]?3:2)?look[k]:0]))
+const demoLooks=[{}, {hat:1,shirt:1,stud:1,eyes:1,pants:1}, {shirt:2,hat:2,eyes:2,pants:2,coat:2}, {hat:3,eyes:3,stud:3,coat:3}]
+let adminWear=null,adminOwner='',freeRound='',draftWear=null,trialPrompt='',trialYaw=0
+function managerOn(){return !!adminWear&&adminOwner===clubKey()}
+function wearing(){return managerOn()?adminWear:profile.wear}
+function stopManager(){adminWear=null;adminOwner='';draftWear=null;freeRound='';trialPrompt=''}
+function saveAttire(){
+ if(managerOn()){
+   try{localStorage.setItem('jade-last-fitting-'+clubKey(),JSON.stringify(adminWear))}catch{}
+ }else saveProfile()
+}
+function managerPanel(){
+ return '<details class="manager"><summary>管理员模式'+(managerOn()?' · 已开启':'')+'</summary>'+
+ (managerOn()?'<p>本次所有装扮、陈设和记牌器免费。退出会恢复原来的装扮和库存。</p><button class="mutedBtn" data-tailor="leave">退出管理员模式</button>':
+ '<p>输入四位口令，临时免费使用全部装扮和道具。关闭或刷新页面后自动退出。</p><form id="unlockFitting" class="line"><input id="unlockCode" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="管理员口令" placeholder="四位口令" required><button class="primaryBtn" type="submit">进入</button></form><small id="unlockResult" role="status"></small>')+'</details>'
+}
+$('club').addEventListener('submit',async e=>{
+ if(e.target.id!=='unlockFitting')return
+ e.preventDefault()
+ const form=e.target,submit=form.querySelector('button'),input=$('unlockCode'),report=$('unlockResult'),key=clubKey()
+ if(submit.disabled)return
+ const pin=input.value;input.value=''
+ if(!/^[0-9]{4}$/.test(pin)){report.textContent='请输入四位数字';return}
+ submit.disabled=true;report.textContent='正在验证…'
+ try{
+  const status=await socialAPI.perks(pin)
+  if(!form.isConnected||!$('club').open||clubKey()!==key)return
+  if(status!==1){report.textContent=status===-1?'尝试次数过多，十分钟后再试。':'口令不正确，请重新输入。';return}
+  adminOwner=key;adminWear={...profile.wear}
+  try{
+   const last=JSON.parse(localStorage.getItem('jade-last-fitting-'+key))
+   if(last)for(let k of Object.keys(adminWear))if(Number.isInteger(last[k])&&itemBy(k+last[k]))adminWear[k]=last[k]
+  }catch{}
+  draftWear=null;changedLook(false);clubAlert('已开启管理员模式')
+ }catch{report.textContent='验证服务暂时不可用，请联网后重试。'}finally{submit.disabled=false}
+})
+function shopTabs(){
+ const section=fashion[clubSection]?'hat':furniture[clubSection]?'tea':'table'
+ return '<div class="shopTabs">'+[['hat','角色衣橱'],['tea','包厢陈设'],['table','牌桌与道具']].map(([cat,title])=>cc('cat'+cat,title,section===cat?'active':'')).join('')+(managerOn()?'<button data-tailor="leave" class="exitFree">退出免费模式</button>':'')+'</div>'
+}
+function outfitScreen(){
+ const roomMode=!!furniture[clubSection],cats=roomMode?decorKeys:fashionKeys
+ if(!draftWear)draftWear={...wearing()}
+ const draft=draftWear,idx=draft[clubSection]
+ const choices=collection.filter(x=>x.cat===clubSection)
+ const changes=cats.filter(k=>draft[k]!==wearing()[k]).map(k=>itemBy(k+draft[k]))
+ const purchase=changes.filter(x=>!owns(x))
+ const cost=purchase.reduce((a,x)=>a+x.price,0)
+ const totalLabel=managerOn()?'免费使用':purchase.length?('兑换 '+purchase.length+' 件并'+(roomMode?'布置':'穿上')):roomMode?'应用布置':'保存穿搭'
+ const act=!changes.length?'使用中':cost>profile.coins?'还差 '+(cost-profile.coins)+' 金币':trialPrompt?'确认花费 '+cost+' 金币':totalLabel
+ const opts=(roomMode?['青瓷雅集','霁蓝小筑','花影暖阁']:styleNames).map((t,i)=>'<button data-tailor="match" data-i="'+i+'" aria-pressed="'+cats.every(k=>draft[k]===i)+'">'+t+'</button>').join('')
+ const tabButtons=cats.map(k=>cc('cat'+k,wardrobeCatalog[k][0],k===clubSection?'active':'')).join('')
+ return shopTabs()+'<section class="fitting '+(roomMode?'interior':'')+'">'+
+ '<div class="dressPanel"><div class="dressView" id="wardrobeStage"><small>正在布置…</small></div><div class="stageLabels"><span>'+(changes.length?roomMode?'陈设预览':'试穿中':'使用中')+'</span><button data-tailor="reset">还原</button></div>'+
+ '<div class="stageCaption">'+(roomMode?'点击家具切换款式':'左右拖动，转身看看')+'</div></div>'+
+ '<div class="fitActions"><div class="ensembles">'+opts+'</div><div class="wardrobeCats">'+tabButtons+'</div><div class="outfitItems">'+
+ choices.map(x=>'<button data-tailor="try" data-i="'+x.i+'" aria-pressed="'+(x.i===idx)+'"><i class="dye dye'+x.i+'"></i><span>'+x.name+'</span><small>'+(wearing()[x.cat]===x.i?'使用中':managerOn()?'免费':owns(x)?'已拥有':coin(x.price))+'</small></button>').join('')+
+ '</div><div class="purchaseRow"><div><small>'+(changes.length?'更换 '+changes.length+' 件':'未更换')+'</small>'+(cost?coin(cost):'')+'</div><button class="primaryBtn" data-tailor="apply" '+(!changes.length||cost>profile.coins?'disabled':'')+'>'+act+'</button></div>'+
+ (trialPrompt?'<div class="confirmList">'+purchase.map(x=>x.name).join('、')+'　<button data-tailor="cancel">取消</button></div>':'')+
+ '</div></section><p class="guideText">'+(roomMode?'联机时全桌使用房主的包厢陈设。':'点击款式直接试穿，可以混搭。只有确认兑换才会扣金币。')+'</p>'
+}
+function styleControls(a,i){
+ if(a==='leave'){stopManager();changedLook(false);clubAlert('已恢复普通模式');return}
+ if(a==='wardrobe'||a==='decor'){
+   clubSection=a==='wardrobe'?'hat':'tea';draftWear=null;trialPrompt='';trialYaw=0;return openClub('shop')
+ }
+ if(!draftWear||!wardrobeCatalog[clubSection])return
+ const cats=fashion[clubSection]?fashionKeys:decorKeys
+ if(a==='match')for(const cat of cats)draftWear[cat]=i
+ if(a==='try')draftWear[clubSection]=i
+ if(a==='reset'){draftWear={...wearing()};trialYaw=0}
+ if(a==='apply'){
+   const current=loadProfile()
+   if(current.rev>profile.rev){profile=current;draftWear=null;trialPrompt='';redrawClub();return clubAlert('存档已更新，请重新选择')}
+   const chosen=cats.map(k=>itemBy(k+draftWear[k])).filter(x=>x&&x.i!==wearing()[x.cat])
+   const items=chosen.filter(x=>!owns(x))
+   const amount=items.reduce((sum,x)=>sum+x.price,0)
+   if(!chosen.length||amount>profile.coins)return
+   const check=chosen.map(x=>x.id).join('/')+'-'+amount
+   if(amount&&trialPrompt!==check){trialPrompt=check;return redrawClub()}
+   profile.coins-=amount
+   profile.owned.push(...items.map(x=>x.id))
+   for(const x of chosen)wearing()[x.cat]=x.i
+   trialPrompt='';changedLook();return clubAlert(fashion[clubSection]?'已换好，牌桌上也能看到':'包厢陈设已更新')
+ }
+ trialPrompt='';redrawClub()
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-tailor]')
+ if(t&&!t.disabled)styleControls(t.dataset.tailor,Number(t.dataset.i))
+})
+$('club').addEventListener('close',()=>{draftWear=null;trialPrompt='';trialYaw=0})
+
+
 const clubKey=()=> 'mj-journal-2-'+(socialAPI.id||'guest')
 let clubPage='profile',clubSection='table',chosen=1,pendingBuy=false,editing=false,editingFace=0
-const newProfile=()=>({name:'小雀',avatar:0,coins:0,xp:0,passes:0,readers:[],games:0,wins:0,draws:0,net:0,netWins:0,owned:[],history:[],wear:{table:0,tiles:0,fx:0,frame:0,title:0,cover:0},rev:0})
+const newProfile=()=>({name:'小雀',avatar:0,coins:0,xp:0,passes:0,readers:[],games:0,wins:0,draws:0,net:0,netWins:0,owned:[],history:[],wear:{...outfitFor(null),table:0,tiles:0,fx:0,frame:0,title:0,cover:0},rev:0})
 function sanitizeProfile(input){
  const p=newProfile()
  if(!input||typeof input!=='object')return p
@@ -2520,6 +2788,7 @@ function saveProfile(){
 function restoreProfile(snapshot){
  profile=sanitizeProfile(snapshot)
  writeJournal();dirty=false;header()
+ if(tab==='home')$('app').innerHTML=hallPage()
 }
 function settleReward(){
  if(!game||game.phase!=='end'||!game.roundId||game.credited||!['play','room'].includes(tab))return
@@ -2547,7 +2816,7 @@ const cc=(a,label,cls='',extra='')=>'<button class="'+cls+'" data-cc="'+a+'" '+e
 function coin(value,positive=false){return '<span class="balance"><i aria-hidden="true"></i>'+(positive?'+':'')+Number(value).toLocaleString()+'</span>'}
 function clubTools(){
  if(room&&game&&game.phase!=='end')participated.add(game.roundId)
- return cc('shop',coin(profile.coins),'purse','aria-label="金币商城" title="金币商城"')+cc('profile',renderPortrait(profile.avatar,profile.wear.frame)+'<i class="friendDot">'+(friendCount()||'')+'</i>','personal','title="个人信息与好友" aria-label="个人信息与好友"')
+ return cc('shop',coin(profile.coins),'purse','aria-label="金币商城" title="金币商城"')+cc('profile',renderPortrait(profile.avatar,wearing().frame)+'<i class="friendDot">'+(friendCount()||'')+'</i>','personal','title="个人信息与好友" aria-label="个人信息与好友"')
 }
 function clubAlert(s){
  let el=$('clubNotice')
@@ -2569,33 +2838,36 @@ function redrawClub(){
 function rate(w,g){return g?(100*w/g).toFixed(1)+'%':'—'}
 function myPage(){
  const p=profile,r=rankInfo()
- if(editing)return '<section class="editPage"><h2>编辑资料</h2><p>选择头像</p><div class="faces">'+range(8).map(i=>cc('face'+i,renderPortrait(i,p.wear.frame),editingFace===i?'picked':'','aria-label="头像 '+(i+1)+'"')).join('')+'</div><label>昵称<input id="myName" maxlength="8" value="'+plain(p.name)+'"></label><div class="line">'+cc('profile','取消','mutedBtn')+cc('saveName','保存','primaryBtn')+'</div></section>'
+ if(editing)return '<section class="editPage"><h2>编辑资料</h2><p>选择头像</p><div class="faces">'+range(8).map(i=>cc('face'+i,renderPortrait(i,wearing().frame),editingFace===i?'picked':'','aria-label="头像 '+(i+1)+'"')).join('')+'</div><label>昵称<input id="myName" maxlength="8" value="'+plain(p.name)+'"></label><div class="line">'+cc('profile','取消','mutedBtn')+cc('saveName','保存','primaryBtn')+'</div></section>'
  const totals=[['总对局',p.games],['胡牌',p.wins],['胜率',rate(p.wins,p.games)],['金币',coin(p.coins)]]
  return `${profileBanner(p)}
  <div class="levelLine"><b>${r.name}</b><span>${p.xp} 经验 · 距${r.next}还差 ${r.left}</span></div><div class="xp"><i style="width:${r.pct}%"></i></div>
  <div class="statRow">${totals.map(([k,v])=>'<div><small>'+k+'</small><strong>'+v+'</strong></div>').join('')}</div>
  <div class="gameSummary"><span>实战　${p.games-p.net} 局 · ${rate(p.wins-p.netWins,p.games-p.net)}</span><span>联机　${p.net} 局 · ${rate(p.netWins,p.net)}</span></div>
+ <div class="styleLinks"><button data-tailor="wardrobe">角色衣橱　›</button><button data-tailor="decor">包厢陈设　›</button></div>
  <div class="levelLine"><b>我的装扮　<small>${p.owned.length} / ${collection.filter(x=>x.price>0).length}</small></b>${cc('shop','逛商城　›')}</div>
- <div class="locker">${Object.keys(categories).map(k=>cc('locker'+k,vignette(itemBy(k+p.wear[k]))+'<small>'+categories[k]+'</small>')).join('')}</div>
- <details><summary>最近对局和奖励规则</summary><p>实战和联机都算。胡牌 +55 金币和 32 经验，未胡 +14 金币和 10 经验，流局 +20 金币和 13 经验。胜率为胡牌局数占全部完成对局的比例。中途退出没有奖励。</p><p>4600 经验达到王者 Lv.1，此后每 800 经验升一级，上不封顶。金币可兑换装扮和单局记牌器。</p>${p.history.slice(0,8).map(h=>'<div class="gameSummary">'+(h.tw?'台湾':'苏州')+' · '+(h.online?'联机':'实战')+'　'+(h.value===55?'胡牌':h.value===20?'流局':'未胡')+coin(h.value,true)+'</div>').join('')}</details>`
+ <div class="locker">${Object.keys(categories).map(k=>cc('locker'+k,vignette(itemBy(k+wearing()[k]))+'<small>'+categories[k]+'</small>')).join('')}</div>
+ <details><summary>最近对局和奖励规则</summary><p>实战和联机都算。胡牌 +55 金币和 32 经验，未胡 +14 金币和 10 经验，流局 +20 金币和 13 经验。胜率为胡牌局数占全部完成对局的比例。中途退出没有奖励。</p><p>4600 经验达到王者 Lv.1，此后每 800 经验升一级，上不封顶。金币可兑换装扮和单局记牌器。</p>${p.history.slice(0,8).map(h=>'<div class="gameSummary">'+(h.tw?'台湾':'苏州')+' · '+(h.online?'联机':'实战')+'　'+(h.value===55?'胡牌':h.value===20?'流局':'未胡')+coin(h.value,true)+'</div>').join('')}</details>${practiceStatus()}${managerPanel()}`
 }
-function owns(x){return !x.price||profile.owned.includes(x.id)}
+function owns(x){return managerOn()||!x.price||profile.owned.includes(x.id)}
 function shopScreen(){
- const shopNav=`<div class="shopCats">${Object.entries({...categories,reader:'记牌器'}).map(([k,v])=>cc('cat'+k,v,k===clubSection?'active':'')).join('')}</div>`
+ if(wardrobeCatalog[clubSection])return outfitScreen()
+ const shopNav=shopTabs()+`<div class="shopCats">${Object.entries({...categories,reader:'记牌器'}).map(([k,v])=>cc('cat'+k,v,k===clubSection?'active':'')).join('')}</div>`
  if(clubSection==='reader')return shopNav+passStore()
- const list=collection.filter(x=>x.cat===clubSection),x=list[chosen],on=profile.wear[x.cat]===x.i,need=x.price-profile.coins
+ const list=collection.filter(x=>x.cat===clubSection),x=list[chosen],on=wearing()[x.cat]===x.i,need=x.price-profile.coins
  const desc={table:['深绿底，竹影与细边。','薄雾绕过山脊，月光落在牌桌右侧。','陶土和砂岩的暖色，沿着弧线层层叠起。','深浅交错的青绿枝叶，收在角落。','月下的小船，远处有一线星光。'],tiles:['熟悉的象牙白。','釉面偏冷，带一圈雾蓝色牌背。','奶杏色牌面，搭配陶色底边。','圆角更柔和，背面是低饱和青瓷。','烟灰紫色釉面，深色底边。'],fx:['只标记刚打出的牌。','两圈水纹轻轻散开。','牌面边缘留下一道薄光。','两片新叶顺着牌边飘落。','小小的光点在落牌处闪一下。'],frame:['一圈细线。','像一弯偏心的月亮。','沿陶色圆环刻下间隔。','两道细环，点缀一片新芽。','冷银色星轨，藏着一颗星。']}
  let label=on?'使用中':owns(x)?'换上':need>0?'还差 '+need+' 金币':pendingBuy?'确认兑换并换上':'兑换并换上'
 
  if(clubSection==='cover')return shopNav+coverFeature(x,list,on,need,label)
  return shopNav+`<div class="feature"><div class="sample">${vignette(x)}</div><div class="detail"><small>${categories[x.cat]}　/　0${1+x.i}</small><h2>${x.name}</h2><p>${desc[x.cat]?.[x.i]||'在个人主页和联机等候区展示。'}</p><div>${owns(x)?'已拥有':coin(x.price)}</div><div class="line">${cc('buy',label,'primaryBtn',on||(!owns(x)&&need>0)?'disabled':'')}${pendingBuy?cc('cancelBuy','取消'):''}</div></div></div>
- <div class="samples">${list.map(t=>cc('choose'+t.i,'<div>'+vignette(t)+'</div><b>'+t.name+'</b><small>'+(profile.wear[t.cat]===t.i?'使用中':owns(t)?'已拥有':coin(t.price))+'</small>',t.i===chosen?'picked':'')).join('')}</div>
+ <div class="samples">${list.map(t=>cc('choose'+t.i,'<div>'+vignette(t)+'</div><b>'+t.name+'</b><small>'+(wearing()[t.cat]===t.i?'使用中':owns(t)?'已拥有':coin(t.price))+'</small>',t.i===chosen?'picked':'')).join('')}</div>
  <p class="guideText">点选装扮预览。胡牌得 55 金币，未胡得 14 金币，流局得 20 金币。装扮永久保留，随时可换。</p>`
 }
-function changedLook(){
- saveProfile();header()
+function changedLook(save=true){
+ if(save)saveAttire();header()
  if(room?.status==='ready'){if(room.host)distribute();else send(room.link,{type:'look',look:myLook()})}
  else if(tab==='play')$('app').innerHTML=play()
+ else if(tab==='home')$('app').innerHTML=hallPage()
  redrawClub()
 }
 $('club').addEventListener('close',()=>{chatTarget='';chatSeq++;$('clubView').replaceChildren();tick()})
@@ -2604,6 +2876,7 @@ document.addEventListener('click',e=>{
  if(!b||b.disabled)return
  const a=b.dataset.cc
  if(a==='exit')return $('club').close()
+ if(a==='shop'&&clubPage!=='shop'){clubSection='hat';draftWear=null}
  if(['profile','shop','friends'].includes(a))return openClub(a)
  if(a==='edit'){editing=true;editingFace=profile.avatar}
  if(a.startsWith('face')){editingFace=+a.slice(4);b.parentNode.querySelectorAll('button').forEach(n=>n.classList.toggle('picked',n===b));return}
@@ -2615,10 +2888,11 @@ document.addEventListener('click',e=>{
    if($('nick'))$('nick').value=n
    return changedLook()
  }
- if(a.startsWith('locker')){clubSection=a.slice(6);chosen=profile.wear[clubSection];return openClub('shop')}
- if(a.startsWith('cat')){clubSection=a.slice(3);chosen=1}
+ if(a.startsWith('locker')){clubSection=a.slice(6);chosen=wearing()[clubSection];return openClub('shop')}
+ if(a.startsWith('cat')){const next=a.slice(3);if(!wardrobeCatalog[next]||!!fashion[next]!==!!fashion[clubSection])draftWear=null;clubSection=next;chosen=1;trialPrompt=''}
  if(a.startsWith('choose'))chosen=+a.slice(6)
  if(a==='ticket'){
+   if(managerOn())return clubAlert('在牌桌点击记牌器即可免费使用')
    if(!pendingBuy){pendingBuy=true;return redrawClub()}
    pendingBuy=false
    if(payPass(false))clubAlert('已购买 1 张记牌器，在牌桌上启用')
@@ -2632,7 +2906,7 @@ document.addEventListener('click',e=>{
      if(!pendingBuy){pendingBuy=true;return redrawClub()}
      profile.coins-=x.price;profile.owned.push(x.id)
    }
-   pendingBuy=false;profile.wear[clubSection]=chosen;changedLook();clubAlert('已换上「'+x.name+'」');return
+   pendingBuy=false;wearing()[clubSection]=chosen;changedLook();clubAlert('已换上「'+x.name+'」');return
  }
  pendingBuy=false;redrawClub()
 })
@@ -2644,6 +2918,7 @@ function badgeCount(){document.querySelectorAll('.friendDot').forEach(b=>b.textC
 function acceptNetwork(res){
  if(res?.me?.id!==socialAPI.id)return
  network=res;cloudError=''
+ updateBoard();if(dmBox.open&&!talkTo&&network.friends.length)openMessages()
  badgeCount()
  const p=res.me.progress
  if(p?.rev>profile.rev){restoreProfile(p);if($('club').open&&clubPage==='profile'&&!editing)redrawClub()}
@@ -2726,7 +3001,7 @@ async function friendAction(b){
    if(a==='login'&&(!$('restoreCode').value||!$('accountName').value))return clubAlert('在上方填 ID，再输入恢复码')
    let name=$('accountName').value
    let result=a==='register'?await socialAPI.register(name,publicProfile()):await socialAPI.login(name,$('restoreCode').value)
-   if(a==='register')try{localStorage.removeItem('mj-journal-2-guest')}catch{}
+   wipePrivateUI();if(a==='register')try{localStorage.removeItem('mj-journal-2-guest')}catch{}
    restoreProfile(result.me.progress);network=result;nickDraft=profile.name;if(!room)game=null;solo=null
    if(tab==='play')switchTab('learn')
    if($('nick'))$('nick').value=nickDraft
@@ -2737,7 +3012,7 @@ async function friendAction(b){
  if(a==='logout'){
   if(saving||dirty)return clubAlert('请先等待进度同步')
   if(!confirm('已保存恢复码？退出后需要用它重新登录。'))return
-  network=null;socialAPI.logout();restoreProfile(loadProfile());nickDraft=profile.name
+  wipePrivateUI();network=null;socialAPI.logout();restoreProfile(loadProfile());nickDraft=profile.name
   if($('nick'))$('nick').value=nickDraft
   openClub('friends');return
  }
@@ -2776,7 +3051,7 @@ $('club').addEventListener('keydown',e=>{
 setInterval(()=>{if(!document.hidden)syncClub()},25000)
 setInterval(pullMessages,4000)
 window.addEventListener('storage',e=>{
- if(e.key==='jade-social-account-v1'){socialAPI.reloadAccount();network=null;restoreProfile(loadProfile());$('club').close();syncClub();return}
+ if(e.key==='jade-social-account-v1'){wipePrivateUI();socialAPI.reloadAccount();network=null;restoreProfile(loadProfile());$('club').close();syncClub();return}
  if(e.key===clubKey()&&loadProfile().rev>profile.rev){profile=loadProfile();header();if($('club').open&&clubPage!=='friends')redrawClub()}
 })
 setTimeout(syncClub,0)
@@ -2791,9 +3066,10 @@ function hallHeader(){
  const rank=rankInfo()
  return `<div class="hallTop">
  <button data-cc="profile" class="hallPlayer" aria-label="个人信息与好友">
- ${renderPortrait(profile.avatar,profile.wear.frame)}
+ ${renderPortrait(profile.avatar,wearing().frame)}
  <span><b>${plain(profile.name)}</b><small>${rank.name}</small></span></button>
  <div class="hallActions">
+ <button data-tailor="wardrobe" class="quickWear">衣橱</button>
  <button data-cc="shop" class="hallShop" aria-label="金币商城">${coin(profile.coins)}<span>商城</span></button>
  <button data-cc="friends" class="hallFriends" aria-label="好友与私聊">${icon('room')}<span>好友</span><i class="friendDot">${friendCount()||''}</i></button>
  <i></i>
@@ -2811,7 +3087,9 @@ function hallPage(){
   <span class="doorCopy"><span><strong>${title}</strong><small id="intro-${key}">${info[i]}</small></span>
   <span class="doorGo">${icon('hallNext')}</span></span>
  </button>`).join('')
- return `<section class="hallBanner">
+ return `<div class="hallMain"><section class="hallBanner">
+ <div id="hallPet"></div>
+ <button class="petWear" data-tailor="wardrobe" aria-label="试穿角色装扮">换装　›</button>
  <img src="${hallArt[0]}" fetchpriority="high" alt="" draggable="false">
  <div class="hallIntro">
   <h1>雀学堂<span aria-hidden="true">麻将</span></h1>
@@ -2819,11 +3097,11 @@ function hallPage(){
   ${['苏州麻将','台湾麻将'].map((name,i)=>'<button data-act="hallRule" data-i="'+i+'" aria-pressed="'+(i===+tw)+'">'+name+'</button>').join('')}
   </div>
  </div></section>
- <section class="fourDoors" aria-label="选择模式">${cards}</section>`
+ <section class="fourDoors" aria-label="选择模式">${cards}</section></div>${hallBoard()}`
 }
 function hallRule(i){
  if(i===Number(taiwan()))return
- if(game&&game.phase!=='end')return ruleMenu()
+ 
  setRule(i)
 }
 function goMode(t){
@@ -2871,7 +3149,7 @@ try{useStudio=localStorage.getItem('jade-view')!=='plain'}catch{}
 let pendingOpening=null
 const ledgers=new Map()
 function ledgerKey(){return game&&clubKey()+'-'+game.roundId}
-function hasPass(){return Boolean(game&&game.phase!=='end'&&profile.readers?.includes(game.roundId))}
+function hasPass(){return Boolean(game&&game.phase!=='end'&&(profile.readers?.includes(game.roundId)||managerOn()&&freeRound===game.roundId))}
 function ledger(){
  const key=ledgerKey()
  if(!ledgers.has(key)){
@@ -2895,6 +3173,7 @@ function addToLedger(g){
  try{sessionStorage.setItem(ledgerKey(),JSON.stringify(l))}catch{}
 }
 function passStore(){
+ if(managerOn())return '<div class="passStore"><div class="passGraphic"><b>记牌器</b></div><div><h2>管理员免费使用</h2><p>在牌桌的道具栏中点击记牌器即可启用，不扣除金币或库存。</p></div></div>'
  return `<section class="passStore"><div class="passGraphic">${icon('atlas')}<b>记牌器</b><span>一局</span></div>
  <div><h2>单局记牌器</h2><p>显示各牌的未见张数和启用后的出牌顺序。只统计自己的手牌和桌上公开的牌。</p>
  <p>实战、联机均可使用。买好后到牌桌点「记牌器」启用一张，切换视角仍有效，重开或本局结束后失效。</p>
@@ -2905,6 +3184,7 @@ function payPass(activate){
  let cached=loadProfile()
  if(cached.rev>profile.rev)profile=cached
  if(activate&&(hasPass()||!game||game.phase==='end'||$('dialog').dataset.round!==game.roundId))return false
+ if(managerOn()){if(activate)freeRound=game.roundId;return true}
  if(!activate||profile.passes<1){
    if(profile.coins<passPrice)return false
    profile.coins-=passPrice;profile.passes++
@@ -2915,6 +3195,10 @@ function payPass(activate){
 function readDesk(){
  const g=game
  if(!g)return
+ if(!hasPass()&&g.phase!=='end'&&(profile.passes>0||managerOn())){
+   $('dialog').dataset.round=g.roundId
+   if(payPass(true)){render();}
+ }
  if(!hasPass()){
    const can=profile.passes||profile.coins>=passPrice,end=g.phase==='end'
    $('dialog').dataset.round=g.roundId
@@ -2942,6 +3226,10 @@ function postTableBubble(p,text,sticker,robot=false){
 function tableModes(){
  return '<div class="tableModes" role="group" aria-label="牌桌模式">'+['普通','高级 3D'].map((s,n)=>'<button data-act="viewMode" data-i="'+n+'" aria-pressed="'+(n===+useStudio)+'">'+s+'</button>').join('')+'</div>'
 }
+function toolTray(){
+ const text=hasPass()?'已启用':managerOn()?'免费':'×'+profile.passes
+ return '<span class="propBar" aria-label="道具栏"><small>道具</small>'+command('record','记牌器 <i>'+text+'</i>',hasPass()?'enabledReader':'')+'</span>'
+}
 function tableTop(g,online){
  addToLedger(g)
  const d=g.discardNow
@@ -2950,7 +3238,7 @@ function tableTop(g,online){
  const tools=online?chatButton()+command('quitRoom','离开'):command('speed',g.fast?'快速':'常速')+command('restart',icon('redo')+'重开')
  const heading=online?command('invite',room.code+icon('copy'),'inviteCode'):'<b>'+ruleName()+'</b>'
  return `<div class="tableTop">${tableModes()}<div class="deckInfo">${heading}<span>余 ${wallLeft(g)} 张</span></div>
- <div class="liveDrop" role="status">${announce}</div><div class="tableCommands">${command('record',hasPass()?'记牌器 · 已启用':'记牌器',hasPass()?'enabledReader':'')}${tools}</div></div>
+ <div class="liveDrop" role="status">${announce}</div><div class="tableCommands">${g.phase==='end'?'':toolTray()}${tools}</div></div>
  ${online&&g.phase!=='dice'?clockPanel():''}`
 }
 function studioFrame(g){
@@ -2958,6 +3246,8 @@ function studioFrame(g){
  return `<div id="sceneFrame" style="--rollTime:-${g.dice?Math.max(0,Date.now()-g.dice.at):0}ms" class="${g.phase==='dice'?'shuffling':''}">
  <div class="loading3d">正在布置包厢…</div>
  ${range(4).map(p=>'<button hidden id="tag'+p+'" class="birdTag '+(p===active?'highlightTag':'')+'" data-act="flowers" data-i="'+p+'" title="查看花牌">'+(g.dealer===p?'<i>庄</i>':'')+'<strong>'+plain(room?.publicSeats?.[(p+room.seat)%4]?.online&&p?safeName(room.publicSeats[(p+room.seat)%4].name):who(p))+'</strong><small>'+(p?g.f[p].length:hard(g,0))+' 花</small></button><div class="tableSpeech" id="say'+p+'" hidden></div>').join('')}
+ <div class="vantage"><button data-lens="tour">看风景</button><div class="tourMenu" hidden><button data-lens="canal">小桥流水</button><button data-lens="room">包厢全景</button><button data-lens="tea">窗边茶席</button><button data-lens="screen">屏风</button></div></div>
+ ${g.phase==='end'&&g.win>=0?'<div id="mvpBadge"><em>MVP</em><b>'+plain(who(g.win))+'</b><span>本局胡牌</span><button data-lens="finish">看牌桌 ›</button></div>':''}
  <div class="cameraBar"><button id="eyeToggle" data-act="switchEye">第一人称</button><button id="lookOver" aria-pressed="false" aria-label="按住俯瞰全桌">按住看全桌</button><button data-act="resetEye" title="视角复位" aria-label="视角复位">${icon('redo')}</button></div>
  ${g.phase==='dice'?'<span id="washPhase">准备开局</span>':''}
  </div>`
@@ -3025,6 +3315,142 @@ document.addEventListener('keyup',e=>{if([' ','Enter'].includes(e.key))studio?.o
 for(const type of ['pointerup','pointercancel'])window.addEventListener(type,()=>studio?.overhead(false))
 
 
+// Private messages are fetched per contact; pending responses never cross tabs.
+let talkTo='',talkSeq=0,threadCache=new Map(),unsent=new Map(),talkBusy=false
+function byRank(){
+ function weight(u){
+  const lv=String(u.rank||'').match(/^王者\s*Lv\.?\s*(\d+)/)
+  return lv?4600+800*(Number(lv[1])-1):['新手菜鸟','熟练者','进阶牌手','牌桌高手','名家','大师','宗师'].indexOf(u.rank)
+ }
+ const friends=(network?.friends||[]).map(x=>({...x}))
+ friends.push({mine:true,id:socialAPI.id||'',name:profile.name,avatar:profile.avatar,frame:wearing().frame,wins:profile.wins,games:profile.games,rank:rankInfo().name,online:true})
+ return friends.sort((a,b)=>(weight(b)-weight(a))||(b.wins-a.wins)||(b.games-a.games)||String(a.id).localeCompare(String(b.id)))
+}
+function boardRows(){
+ const rows=byRank()
+ return '<div class="rankLabel"><strong>好友段位榜</strong><button data-cc="friends" title="添加好友" aria-label="添加好友">＋</button></div><div class="rankRows">'+rows.map((u,i)=>'<button class="rankEntry '+(u.mine?'me':'')+'" '+(u.mine?'data-cc="profile"':'data-dm="'+plain(u.id)+'"')+'><em>'+String(i+1).padStart(2,'0')+'</em>'+renderPortrait(u.avatar,u.frame)+'<span><b>'+plain(safeName(u.name)||u.id)+(u.mine?' · 我':'')+'</b><small>'+plain(u.rank)+'</small></span><i class="'+(u.online?'online':'')+'"></i></button>').join('')+'</div>'+
+ (rows.length===1?'<div class="rankEmpty"><p>'+(socialAPI.id?'添加好友后，就能在这里看见彼此的段位。':'注册 ID，和牌友一起上榜。')+'</p><button data-cc="friends">'+(socialAPI.id?'添加好友':'设置 ID')+' ›</button></div>':'<small class="rankNote">同段位按胡牌局数排序</small>')
+}
+function hallBoard(){
+ return '<aside id="rankBoard">'+boardRows()+'</aside><button class="openDM" data-dm="" aria-label="打开好友聊天室">'+icon('hallNext')+'<i class="friendDot">'+(friendCount()||'')+'</i></button>'
+}
+function updateBoard(){
+ if($('rankBoard'))$('rankBoard').innerHTML=boardRows()
+ if($('dmList'))$('dmList').innerHTML=dmContacts()
+}
+const dmBox=document.createElement('dialog');dmBox.id='lounge';document.body.append(dmBox)
+function dmContacts(){
+ return (network?.friends||[]).map(u=>'<button data-dm="'+plain(u.id)+'" aria-pressed="'+(talkTo===u.id)+'">'+renderPortrait(u.avatar,u.frame)+'<span>'+plain(safeName(u.name)||u.id)+'<small>'+(u.online?'在线':'离线')+'</small></span>'+(u.unread?'<i>'+Number(u.unread)+'</i>':'')+'</button>').join('')
+}
+function displayThread(rows){
+ const list=$('dmLines')
+ if(!list)return
+ const html=rows.map(m=>{
+  const mine=m.from===socialAPI.id,who=mine?{avatar:profile.avatar,frame:wearing().frame}:network?.friends.find(f=>f.id===talkTo)
+  return '<div class="messageLine '+(mine?'own':'')+'">'+renderPortrait(who?.avatar,who?.frame)+'<div><small>'+new Date(Number(m.ts)).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})+'</small>'+(validSticker(m.sticker)?stickerMarkup(m.sticker):'<span>'+plain(m.text)+'</span>')+'</div></div>'
+ }).join('')||'<p>还没有消息，打个招呼吧。</p>'
+ if(list.innerHTML!==html){
+  const down=list.scrollHeight-list.scrollTop-list.clientHeight<48
+  list.innerHTML=html
+  if(down)list.scrollTop=list.scrollHeight
+ }
+ const person=network?.friends.find(f=>f.id===talkTo)
+ if(person)person.unread=0
+ badgeCount();updateBoard()
+}
+async function refreshTalk(){
+ if(!dmBox.open||!talkTo||document.hidden||talkBusy)return
+ const seq=++talkSeq,id=talkTo
+ try{
+  const rows=await socialAPI.messages(id)
+  if(seq!==talkSeq||id!==talkTo||!dmBox.open)return
+  threadCache.set(id,rows);displayThread(rows)
+  if($('dmAlert'))$('dmAlert').textContent=''
+ }catch(e){if(seq===talkSeq&&$('dmAlert'))$('dmAlert').textContent=e.message}
+}
+function stashDraft(){if($('dmInput')&&talkTo)unsent.set(talkTo,$('dmInput').value)}
+function openMessages(id){
+ stashDraft()
+ if(!dmBox.open)dmBox.showModal()
+ const people=network?.friends||[]
+ const peer=people.find(x=>x.id===(id||talkTo))||people[0]
+ talkTo=peer?.id||'';talkSeq++
+ dmBox.innerHTML='<header><strong>牌友私聊</strong><button data-dmcmd="friends">好友管理</button><button aria-label="关闭聊天" data-dmcmd="close">'+icon('close')+'</button></header>'+
+ (!peer?'<div class="dmEmpty">'+icon('room')+'<h2>'+(socialAPI.id?'添加你的第一位牌友':'先给自己取个 ID')+'</h2><p>成为好友后，随时都可以在这里聊天。</p><button class="primaryBtn" data-dmcmd="friends">'+(socialAPI.id?'搜索好友':'注册或登录')+'</button></div>':
+ '<div class="chatSide"><nav id="dmList">'+dmContacts()+'</nav><section class="thread"><div class="threadName"><strong>'+plain(safeName(peer.name))+'</strong>　@'+plain(peer.id)+'<small>'+plain(peer.rank)+'</small></div><div id="dmLines" role="log"></div><div id="dmAlert" role="status"></div><div id="dmTray" hidden>'+stickerLabels.map((s,i)=>'<button data-dmcmd="sticker" data-i="'+i+'">'+stickerMarkup(i)+'</button>').join('')+'</div><form id="dmForm"><button type="button" data-dmcmd="tray" aria-label="表情">☺</button><input id="dmInput" autocomplete="off" maxlength="240" placeholder="发消息…" aria-label="给好友留言"><button class="primaryBtn">发送</button></form></section></div>')
+ if(peer){
+  $('dmInput').value=unsent.get(talkTo)||''
+  if(threadCache.has(talkTo))displayThread(threadCache.get(talkTo))
+  else $('dmLines').textContent='正在读取消息…'
+  refreshTalk()
+ }else if(socialAPI.id&&!network)syncClub()
+}
+async function sendDM(sticker=null){
+ if(!talkTo||talkBusy)return
+ const id=talkTo,inp=$('dmInput'),msg=sticker===null?inp.value.trim():stickerLabels[sticker],user=clubKey()
+ if(!msg)return
+ talkBusy=true;talkSeq++
+ try{
+  const rows=await socialAPI.send(id,msg,sticker)
+  if(user!==clubKey())return
+  threadCache.set(id,rows)
+  if(sticker===null&&unsent.get(id)?.trim()===msg)unsent.delete(id)
+  if(talkTo===id&&dmBox.open){
+   if(sticker===null&&$('dmInput').value.trim()===msg)$('dmInput').value=''
+   $('dmTray').hidden=true;$('dmAlert').textContent='';displayThread(rows);$('dmLines').scrollTop=$('dmLines').scrollHeight
+  }
+ }catch(e){if($('dmAlert')&&talkTo===id)$('dmAlert').textContent=e.message}
+ finally{talkBusy=false;if(talkTo!==id)refreshTalk()}
+}
+dmBox.addEventListener('submit',e=>{e.preventDefault();sendDM()})
+dmBox.addEventListener('close',()=>{talkSeq++;stashDraft();dmBox.replaceChildren()})
+dmBox.addEventListener('click',e=>{if(e.target===dmBox&&e.clientX>dmBox.getBoundingClientRect().right)dmBox.close()})
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-dm],[data-dmcmd]')
+ if(!t)return
+ if(t.hasAttribute('data-dm'))return openMessages(t.dataset.dm)
+ switch(t.dataset.dmcmd){
+ case 'close':dmBox.close();break
+ case 'friends':dmBox.close();openClub('friends');break
+ case 'tray':$('dmTray').hidden=!$('dmTray').hidden;break
+ case 'sticker':sendDM(Number(t.dataset.i));break
+ }
+})
+setInterval(refreshTalk,4500)
+function wipePrivateUI(){
+ stopManager();if(dmBox.open)dmBox.close();talkTo='';talkSeq++;threadCache.clear();unsent.clear()
+}
+// A seat in a live room is never serialized as a new offline game.
+let resumeFault=false,storedSig=''
+function saveSlot(){return clubKey()+'-solo-4-'+preferred}
+function rememberPractice(){
+ if(room||inRoomEngine||!game||tab!=='play')return
+ try{
+  const key=saveSlot()
+  if(game.phase==='end'){localStorage.removeItem(key);storedSig='';return}
+  const hand=JSON.stringify({rule:preferred,game,ledger:hasPass()&&freeRound!==game.roundId?ledger():[]})
+  if(hand===storedSig)return
+  localStorage.setItem(key,hand);storedSig=hand
+ }catch{if(!resumeFault)clubAlert('请允许浏览器保存本地数据，才能续打。');resumeFault=true}
+}
+function loadPractice(){
+ storedSig=''
+ try{
+  const slot=JSON.parse(localStorage.getItem(saveSlot()))
+  if(!slot||slot.rule!==preferred)return null
+  const g=slot.game
+  if(!g||!['turn','offer','resolve','dice'].includes(g.phase)||!/^\w{32}$/.test(g.roundId)||!Array.isArray(g.wall)||!['h','r','s','f'].every(k=>g[k]?.length===4&&g[k].every(Array.isArray))||!Number.isInteger(g.turn)||g.turn<0||g.turn>3)return null
+  if(!g.h.every(h=>h.length<=17&&h.every(t=>Number.isInteger(t)&&t>=0&&t<varieties())))return null
+  if(g.phase==='dice')g.dice.at=Date.now()
+  if(Array.isArray(slot.ledger)&&profile.readers.includes(g.roundId))ledgers.set(clubKey()+'-'+g.roundId,slot.ledger)
+  return g
+ }catch{return null}
+}
+function practiceStatus(){
+ return '<div class="keepStatus"><span>'+(resumeFault?'本机存档不可用':'本机自动保存')+'</span><small>'+(socialAPI.id?'账号同步战绩及装扮 · 牌局保存在本机':'在同一浏览器打开可继续实战')+'</small></div>'
+}
+
+
 let ac
 function tone(type){
 if(!data.sound)return
@@ -3048,7 +3474,7 @@ function mayChange(){
 function ruleMenu(){
  const editable=mayChange(),active=taiwan()?1:0
  const cards=[['苏州麻将','13 张 · 四组一对','中发白要补花，只碰不吃。普通小胡三花自摸、四花接冲。',32],['台湾麻将','16 张 · 五组一对','中发白能组牌，只吃上家。八张花牌，零台可胡。',31]]
- let note=!editable?(room.host?'本局结束后才能切换规则。':'规则由房主选择，所有人自动同步。'):room?'切换后全桌同步，下一局掷骰定庄。':game?.phase&&game.phase!=='end'?'切换将结束当前单机对局。两套教程的进度分别保存。':'两套教程的进度分别保存。加入好友房间时自动跟随房主。'
+ let note=!editable?(room.host?'本局结束后才能切换规则。':'规则由房主选择，所有人自动同步。'):room?'切换后全桌同步，下一局掷骰定庄。':game?.phase&&game.phase!=='end'?'当前单机牌局会自动保存，切回即可继续。':'两套教程的进度分别保存。加入好友房间时自动跟随房主。'
  popup('选择麻将规则','<div class="ruleList">'+cards.map(([name,size,desc,t],i)=>'<button data-act="setRule" data-i="'+i+'" '+(!editable?'disabled':'')+' class="'+(active===i?'chosen':'')+'">'+tile(t)+'<span><strong>'+name+'<small>'+(active===i?'✓ 当前':'')+'</small></strong><b>'+size+'</b>'+desc+'</span></button>').join('')+'</div><p>'+note+'</p>')
 }
 function setRule(i){
@@ -3068,7 +3494,7 @@ function setRule(i){
  preferred=rule
  try{localStorage.setItem('jade-rule',rule)}catch{}
  loadCourse()
- game=null;book=0
+ game=loadPractice();book=0
  switchTab(tab)
 }
 function taiwanHelp(){
@@ -3117,7 +3543,7 @@ popup('苏州麻将 · 152 张版',`<h3>认牌和补花</h3><p>万、条、筒�
 <p>点击关卡可重练，进度保存在本浏览器。规则参考 <a href="https://suzhoumj.uc55.com/Rule/Detail/201804_000288.html" target="_blank" rel="noopener">唐人游</a> 和 <a href="https://m.tcy365.com/news/d26939.html" target="_blank" rel="noopener">同城游</a>。</p>`)
 
 }
-function render(){if(tab==="room")return renderRoom();header();$('app').innerHTML=tab==='home'?hallPage():tab==='learn'?lesson():tab==='play'?play():atlas();tick()}
+function render(){rememberPractice();if(tab==="room")return renderRoom();header();$('app').innerHTML=tab==='home'?hallPage():tab==='learn'?lesson():tab==='play'?play():atlas();tick()}
 function switchTab(t){if(room&&t!=="room")return confirmExit(t);hallHistory(t,tab);tab=t;if(t==='play'&&!game)fresh();render();window.scrollTo(0,0)}
 $('dialog').addEventListener('close',tick)
 document.addEventListener('click',e=>{
@@ -3145,7 +3571,8 @@ default:return tab==='room'?roomAction(a,i):playAction(a,i)
 }
 render()
 })
+game=loadPractice()
 tab=inviteCode()?'room':'home'
 if(tab==='home'&&history.state?.jadeMode)history.replaceState(null,'')
 render()
-</script><script id="parlorScript" src="./parlor-v1.js" defer></script></body></html>
+</script><script id="parlorScript" src="./canal-v4.js" defer></script></body></html>
