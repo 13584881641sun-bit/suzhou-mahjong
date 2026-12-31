@@ -1052,7 +1052,9 @@ body.onTable[data-desk="2"] :is(.game,.diceOpening){background-position:15% cent
 .propBar .enabledReader{color:#ebce87}
 .vantage{position:absolute;z-index:5;bottom:14px;left:14px}
 .vantage button,#mvpBadge button{color:#fff9df;background:#102e28d9;border-radius:11px;font-size:14px;border:1px solid #fff3;padding:10px 15px}
-.tourMenu{position:absolute;left:0;bottom:114%;white-space:nowrap;display:grid;gap:4px}
+.tourMenu{position:absolute;left:0;bottom:114%;white-space:nowrap;display:grid;grid-template-columns:repeat(2,auto);gap:5px}
+.tourMenu button{background:#102e28f5}
+@media(max-height:520px) and (orientation:landscape){.tourMenu button{font-size:12px;padding:6px 9px}}
 .tourMenu[hidden],.shuffling .vantage,.celebrate .vantage,.celebrate .cameraBar,.touring .birdTag,.celebrate .birdTag,.celebrate .tableSpeech,.celebrate #washPhase{display:none}
 #mvpBadge{display:none}
 .celebrate #mvpBadge{display:flex;position:absolute;bottom:5%;width:100%;justify-content:center;align-items:center;gap:12px;padding:12px 0;color:#fff6d3;text-shadow:0 2px 3px #0007;background:linear-gradient(90deg,transparent 10%,#122e28ba 44%,#122e28ba 56%,transparent 90%);animation:sayHi .4s .62s both}
@@ -1135,6 +1137,20 @@ body .game .myhand.rack .tileLine button{
  .advanced .proGame .actions{max-width:202px}
  .advanced .proGame .rack~.actions button{padding-inline:6px;min-width:43px}
 }
+
+/* Raise the face without moving the target of the second tap. */
+.game .rack:not(.arranging) button:is(.selected,:hover),.quiz.cut .answer:is(.selected,:hover){transform:none!important}
+.game .rack:not(.arranging) button .tile,.quiz.cut .answer .tile{transition:transform .13s ease-out}
+@media(hover:hover){
+ .game .rack:not(.arranging) button:hover:enabled .tile,.quiz.cut .answer:hover:enabled .tile{transform:translateY(-4px)}
+}
+.game .rack:not(.arranging) button.selected .tile,.quiz.cut .answer.selected .tile{transform:translateY(clamp(-10px,-1.15vw,-6px))}
+.game #afterDiscard:not(:empty){color:#f6dda4;font-size:15px;text-align:center;padding-top:10px;line-height:1.45}
+.quiz .cutTip{color:var(--gold);font-weight:500;font-size:16px}
+.quiz.cut .answer{touch-action:manipulation;-webkit-touch-callout:none;user-select:none}
+.quiz.cut .answer.selected::after{pointer-events:none}
+@media(max-height:520px) and (orientation:landscape){.advanced .proGame #afterDiscard{grid-column:1/-1}}
+
 </style><body><header id="head"></header><main id="app"></main><dialog id="dialog"></dialog><dialog id="club"><div id="clubBar"></div><div id="clubView"></div></dialog><script>/*Copyright (c) 2015 Michelle Bu and Eric Zhang, http://peerjs.com
 
 (The MIT License)
@@ -1266,7 +1282,7 @@ q('普通胡牌需要怎样组合？','顺子、刻子、杠都算一组，统�
 ],
 [
 q('闲家第一次轮到摸牌，先做什么？','每人先拿 13 张，庄家多一张先打。开局先补完花。没人碰杠胡时，轮到你先从牌墙拿一张。',['先打出一张','先摸一张','跳过回合'],1,'摸一张变成 14 张。不能胡或不杠，就打出一张，回到 13 张。','手里只有 13 张，要先补到 14 张。'),
-cut('摸完牌，试着「打掉孤张」','点击手牌选中，再确认打出。优先保留顺子和对子，单独一张的风牌很难和其他牌配合。',[0,1,2,5,6,7,10,11,12,21,22,28,28,29],29,'西风只能靠另一张西风成对。留住四筒、五筒，两头都能接。','找一张只出现一次的风牌。'),
+cut('摸完牌，试着「打掉孤张」','点一下选中，快速连点同一张牌两下就能打出。优先保留顺子和对子，单独一张的风牌很难和其他牌配合。',[0,1,2,5,6,7,10,11,12,21,22,28,28,29],29,'西风只能靠另一张西风成对。留住四筒、五筒，两头都能接。','找一张只出现一次的风牌。'),
 cut('保留两头都能接的牌','二三能接一或四，叫两面搭子。只差中间一张叫嵌张。孤立的一、九通常较难搭配。',[0,9,10,11,13,14,15,19,20,24,25,26,27,27],0,'打一万，留下二筒、三筒，摸到一筒或四筒就能胡。','这张万子连另一张同花色的牌都没有。')
 ],
 [
@@ -1345,7 +1361,7 @@ return `<div class="steps">${steps}</div>
 ${hand}
 <div class="answers ${Array.isArray(a.opts[0])?'pictures':''}">${isPick?options.replace(/ title="[^"]*"/g,''):options}</div>
 <div class="actions">
-${win?'<button class="ghost" data-act="retry">'+icon('redo')+'再练一次</button><button class="gold" data-act="next">'+(end?'开始实战':last?'进入下一关':'下一题')+'</button>':'<button class="ghost" data-act="hint">'+icon('bulb')+(state==='hint'?'返回讲解':'查看提示')+'</button><button class="gold" data-act="submit" '+(selected===-1?'disabled':'')+'>'+(isCut?'确认出牌':'确认答案')+'</button>'}
+${win?'<button class="ghost" data-act="retry">'+icon('redo')+'再练一次</button><button class="gold" data-act="next">'+(end?'开始实战':last?'进入下一关':'下一题')+'</button>':'<button class="ghost" data-act="hint">'+icon('bulb')+(state==='hint'?'返回讲解':'查看提示')+'</button>'+(isCut?'<span class="cutTip">双击要打出的牌</span>':'<button class="gold" data-act="submit" '+(selected===-1?'disabled':'')+'>确认答案</button>')}
 </div></section>
 ${coach(win?(end?'恭喜通关！':'答对了！'):bad?'再想一想':state==='hint'?'小雀提示':'小雀课堂',feedback,win?'good':bad?'bad':'')}`
 }
@@ -1685,6 +1701,29 @@ let c=counts(h),why=r.t>=27&&c[r.t]===1?'这张字牌落单，不能接顺子。
 return '建议打'+nameOf(r.t)+'。'+(r.w?.length?listening(r.left)+'。还没亮出的相关牌最多有 '+r.outs+' 张。':why+'之后再改善 '+r.d+' 次就有机会听牌。')
 }
 function command(act,label,cls='',i=0){return '<button class="'+cls+'" data-act="'+act+'" data-i="'+i+'">'+label+'</button>'}
+function choiceText(g,i){
+ const name=nameOf(g.h[0][i])
+ return '已选 '+name+' · 双击这张牌打出'
+}
+function waitAfter(g,i){
+ return i>=0?listening(without(g.h[0],[g.h[0][i]])):''
+}
+// Keep the tapped button and its hit area in place between the two clicks.
+function previewDiscard(i){
+ const g=game
+ if(!playing()||g.rack?.edit||!Number.isInteger(i)||i<0||i>=g.h[0].length||ownResult(g,0).ok)return
+ g.pick=i;g.rack.pick=i
+ drawnRack=rackLayout(g,g.rack)
+ for(const b of document.querySelectorAll('.rack [data-act=choose]')){
+   const selected=Number(b.dataset.i)===i
+   b.classList.toggle('selected',selected);b.setAttribute('aria-pressed',String(selected))
+ }
+ const status=document.querySelector('.game .status')
+ status.textContent=choiceText(g,i)
+ const listen=$('afterDiscard')
+ if(listen)listen.textContent=waitAfter(g,i)
+ tone('tap');rememberPractice()
+}
 function play(){
 const online=tab==='room'
 if(game.phase==='dice')return useStudio?studioOpening(online,game):tableModes()+dealerDrawScreen(online)
@@ -1702,13 +1741,12 @@ actions=online?nextRoomGame():command('new','再来一局','gold')+command('lear
 msg=txt+'，要接吗？'
 actions=g.offers.map((o,i)=>command('take',o.kind==='吃'?'吃 '+sortTiles([...o.use,g.last.t]).map(t=>t%9+1).join('')+'万条筒'[Math.floor(g.last.t/9)]:o.kind,'gold',i)).join('')+command('pass','过','ghost')
 }else if(on){
-msg=huNow?'牌齐了，可以自摸！':m>=0?'已选 '+nameOf(h[m]):(g.drawn==null?'' + (taiwan()?'吃碰':'碰')+'后不用摸牌，请出一张':txt+'，请选择一张打出')
+msg=huNow?'牌齐了，可以自摸！':m>=0?choiceText(g,m):(g.drawn==null?(taiwan()?'吃碰':'碰')+'后不用摸牌，双击出牌':txt+'，双击手牌打出')
 if(huNow)actions+=command('hu','自摸','gold')
 if(g.drawn!=null)actions+=selfKongs(g,0).map(t=>command('kong',(h.filter(v=>v===t).length===4?'暗杠':'加杠')+nameOf(t),'ghost',t)).join('')
-if(!huNow)actions+='<button class="gold" data-act="throw" '+(m<0?'disabled':'')+'>确认出牌</button>'
 }else msg=online?g.notice:g.phase==='resolve'?txt:players[g.turn]+'正在出牌…'
 if(on||offer)actions=command('suggest',icon('bulb')+'提示','ghost')+actions
-let w=g.win; if(on&&m>=0){let check=listening(without(h,[h[m]]));if(check)msg+="，"+check}
+let w=g.win
 if(rack.edit){
   msg=rack.marked.length?'已选 '+rack.marked.length+' 张，'+(rack.marked.length>1?'分组后排在左侧':'再点一张可分组'):'点选两张或更多手牌，再点「分成一组」'
   wait='';actions=packControls(rack)
@@ -1724,7 +1762,8 @@ return `${tableTop(g,online)}
 <div class="status" aria-live="polite">${msg} ${wait.length?'<small>'+wait+'</small>':''}</div>
 ${end?rewardView(g):""}${show}
 ${rackHTML(g,rack,!rack.edit&&(!on||huNow),end&&w===0)}
-<div class="actions">${actions}</div></section>${coach(end?'本局回顾':'小雀陪练',info)}`
+<div class="actions">${actions}</div>
+${on&&!huNow&&!rack.edit?'<div id="afterDiscard" role="status">'+waitAfter(g,m)+'</div>':''}</section>${coach(end?'本局回顾':'小雀陪练',info)}`
 }
 function playAction(act,i){
 let g=game
@@ -1735,7 +1774,7 @@ case 'record':return readDesk()
 case 'speed':g.fast=!g.fast;break
 case 'restart':if(g.phase!=='end')return popup('重新发牌？','<p>本局进度将结束，闯关记录会保留。</p><div class="actions">'+command('close','继续本局','ghost')+command('new','重新发牌','gold')+'</div>')
 case 'new':$('dialog').close();fresh();break
-case 'choose':if(playing()){g.pick=i;g.note='';tone('tap')}break
+case 'choose':return previewDiscard(i)
 case 'throw':if(playing()&&g.pick>=0){discard(0,g.pick);tone('tap')}break
 case 'pass':if(g.phase==='offer')resolve();break
 case 'take':if(g.phase==='offer')resolve(g.offers[i]);break
@@ -2257,7 +2296,7 @@ function renderRoom(){
 }
 function copyInvite(){
   const invitation=location.protocol==='file:'?'https://13584881641sun-bit.github.io/suzhou-mahjong/':location.origin+location.pathname
-  const url=invitation+'?v=canal5#room='+room.code
+  const url=invitation+'?v=canal6#room='+room.code
   const label=document.querySelector('[data-act="invite"]')
   const previous=label.innerHTML
   const fallback=()=>{ popup('复制下面的邀请链接','<input id="shareInput" readonly value="'+plain(url)+'">');$('shareInput').select() }
@@ -3301,7 +3340,7 @@ function studioFrame(g){
  return `<div id="sceneFrame" style="--rollTime:-${g.dice?Math.max(0,Date.now()-g.dice.at):0}ms" class="${g.phase==='dice'?'shuffling':''}">
  <div class="loading3d">正在布置包厢…</div>
  ${range(4).map(p=>'<button hidden id="tag'+p+'" class="birdTag '+(p===active?'highlightTag':'')+'" data-act="flowers" data-i="'+p+'" title="查看花牌">'+(g.dealer===p?'<i>庄</i>':'')+'<strong>'+plain(room?.publicSeats?.[(p+room.seat)%4]?.online&&p?safeName(room.publicSeats[(p+room.seat)%4].name):who(p))+'</strong><small>'+(p?g.f[p].length:hard(g,0))+' 花</small></button><div class="tableSpeech" id="say'+p+'" hidden></div>').join('')}
- <div class="vantage"><button data-lens="tour">看风景</button><div class="tourMenu" hidden><button data-lens="canal">小桥流水</button><button data-lens="room">包厢全景</button><button data-lens="tea">窗边茶席</button><button data-lens="screen">屏风</button></div></div>
+ <div class="vantage"><button data-lens="tour">看风景</button><div class="tourMenu" hidden><button data-lens="canal">小桥流水</button><button data-lens="room">包厢全景</button><button data-lens="tea">窗边茶席</button><button data-lens="screen">花窗屏风</button><button data-lens="orchid">临水赏兰</button><button data-lens="sofa">玉兰小坐</button></div></div>
  ${g.phase==='end'&&g.win>=0?'<div id="mvpBadge"><em>MVP</em><b>'+plain(who(g.win))+'</b><span>本局胡牌</span><button data-lens="finish">看牌桌 ›</button></div>':''}
  <div class="cameraBar"><button id="eyeToggle" data-act="switchEye">第一人称</button><button id="lookOver" aria-pressed="false" aria-label="按住俯瞰全桌">按住看全桌</button><button data-act="resetEye" title="视角复位" aria-label="视角复位">${icon('redo')}</button></div>
  ${g.phase==='dice'?'<span id="washPhase">准备开局</span>':''}
@@ -3312,7 +3351,7 @@ function studioOpening(online,g){
  let order=range(4).map(i=>plain(who((i+g.dealer)%4))).join(' → ')
  return tableTop(g,online)+studioFrame(g)+`<div class="dealBar diceOpening" style="--rollTime:-${Math.max(0,Date.now()-d.at)}ms">
  <div class="ivoryStage">${ivoryDie(d.a,0)}${ivoryDie(d.b,1)}</div>
- <div class="dealWords rolled"><b>${d.a+d.b} 点 · ${plain(who(g.dealer))}坐庄</b><span>庄家 ${n+1} 张先打，闲家 ${n} 张先摸再打</span><small>${order}</small><small>拖动看四周，点自己的小雀切换视角</small></div>
+ <div class="dealWords rolled"><b>${d.a+d.b} 点 · ${plain(who(g.dealer))}坐庄</b><span>庄家 ${n+1} 张先打，闲家 ${n} 张先摸再打</span><small>${order}</small><small>拖动看四周，双指或滚轮缩放，点小雀切换视角</small></div>
  ${command('diceSkip',online&&!room.host?'查看结果':'跳过动画','skipNow')}</div>`
 }
 function fallbackStudio(error){
@@ -3359,15 +3398,19 @@ function proAction(act,i){
    if(payPass(true)){render();readDesk()}else $('dialog').close()
  }
 }
+let overheadPointer=null
 document.addEventListener('pointerdown',e=>{
- if(e.target.closest('#lookOver')){
-  e.preventDefault();studio?.overhead(true)
+ if(e.target.closest('#lookOver')&&overheadPointer===null){
+  e.preventDefault();overheadPointer=e.pointerId;studio?.overhead(true)
  }
 })
 document.addEventListener('contextmenu',e=>{if(e.target.closest('#lookOver,#mahjongCanvas'))e.preventDefault()})
 document.addEventListener('keydown',e=>{if(e.target.id==='lookOver'&&[' ','Enter'].includes(e.key)){e.preventDefault();studio?.overhead(true)}})
 document.addEventListener('keyup',e=>{if([' ','Enter'].includes(e.key))studio?.overhead(false)})
-for(const type of ['pointerup','pointercancel'])window.addEventListener(type,()=>studio?.overhead(false))
+for(const type of ['pointerup','pointercancel'])window.addEventListener(type,e=>{
+ if(e.pointerId===overheadPointer){overheadPointer=null;studio?.overhead(false)}
+})
+window.addEventListener('blur',()=>{overheadPointer=null})
 
 
 // Packs live only on the local view. Each slot points to the original hand index.
@@ -3491,20 +3534,59 @@ function rackAction(a,i,shortcut){
    ],{duration:265,easing:'cubic-bezier(.25,.55,.33,1)'})
  }
 }
-let rackPress=null
+let rackPress=null,lastTileTap=null,pendingTileMove=null
 document.addEventListener('pointerdown',e=>{
  const b=e.target.closest('.rack [data-act=choose]')
+ if(!e.target.closest('.rack [data-act=choose],.cut [data-act=select]')||!e.isPrimary)lastTileTap=null
  rackPress=b?{b,at:performance.now()}:null
 })
-document.addEventListener('pointercancel',()=>rackPress=null)
+function forgetTap(){rackPress=null;lastTileTap=null}
+document.addEventListener('pointercancel',forgetTap)
+window.addEventListener('blur',forgetTap)
 document.addEventListener('contextmenu',e=>{if(e.target.closest('.rack button'))e.preventDefault()})
+function repeatTile(e,b){
+ const prev=lastTileTap,at=e.timeStamp
+ if(prev?.b===b&&((at>=prev.at&&at-prev.at<=440)||(!e.detail&&prev.keyboard))){
+   lastTileTap=null;return true
+ }
+ lastTileTap={b,at,keyboard:!e.detail};return false
+}
 function rackClick(e,b,a,i){
+ if(tab==='learn'&&a==='select'&&current().kind==='cut'){
+   if(state!=='yes'){
+     if(repeatTile(e,b)&&selected===i){submit();return true}
+     selected=i;state='';tone('tap')
+     for(const btn of document.querySelectorAll('.cut .answer')){
+       btn.classList.remove('no');btn.classList.toggle('selected',btn===b)
+       btn.setAttribute('aria-pressed',String(btn===b))
+     }
+     const note=document.querySelector('.quiz.cut + .coach')
+     if(note)note.outerHTML=coach('小雀课堂',current().tip)
+     const hint=document.querySelector('.quiz.cut [data-act=hint]')
+     if(hint)hint.innerHTML=icon('bulb')+'查看提示'
+   }
+   return true
+ }
  if(!game||!['play','room'].includes(tab))return false
  const held=rackPress?.b===b&&performance.now()-rackPress.at>=410
  rackPress=null
  if(a==='choose'&&(game.rack?.edit||e.shiftKey||held)){
+   lastTileTap=null
    rackAction(a,i,true);return true
  }
+ if(a==='choose'){
+   if(!playing()||!b.isConnected||!b.closest('.rack')||ownResult(game,0).ok)return true
+   if(pendingTileMove?.view===game&&e.timeStamp-pendingTileMove.at<1600)return true
+   if(repeatTile(e,b)&&game.pick===i){
+     if(tab==='room'){
+       pendingTileMove={view:game,at:e.timeStamp}
+       roomAction('throw',i)
+     }else playAction('throw',i)
+     return true
+   }
+   return false
+ }
+ lastTileTap=null
  if(['arrange','stopArrange','bindTiles','unpack'].includes(a)){
    rackAction(a,i,false);return true
  }
@@ -3694,8 +3776,9 @@ function setRule(i){
  game=loadPractice();book=0
  switchTab(tab)
 }
+const handlingTips='<h3>手牌和视角</h3><p>单击选中，快速双击同一张手牌直接打出。长按手牌或点「理牌」可多选分组。高级 3D 桌上，拖动旋转，双指开合或滚动鼠标滚轮缩放，点右下角的回转箭头复位。</p>'
 function taiwanHelp(){
-popup('台湾麻将 · 十六张版',`<h3>认牌和补花</h3><p>全副 144 张。万、条、筒各 36 张，东南西北和中发白各 4 张。春夏秋冬、梅兰竹菊各 1 张，摸到即亮出，从牌尾补到非花牌为止。</p>
+popup('台湾麻将 · 十六张版',`${handlingTips}<h3>认牌和补花</h3><p>全副 144 张。万、条、筒各 36 张，东南西北和中发白各 4 张。春夏秋冬、梅兰竹菊各 1 张，摸到即亮出，从牌尾补到非花牌为止。</p>
 <h3>开局和摸打</h3><p>闲家 16 张，庄家 17 张先打。按下家、对家、上家依次轮转，摸一张、打一张。留最后 16 张不摸，最后一张弃牌只可胡。本桌每局重新掷骰定庄，从随机起点依东南西北数到两骰总点数。</p>
 <h3>吃、碰、杠</h3><p>吃只能用上家打出的数牌组成顺子。碰可以接任何一家打出的第三张相同牌。吃碰后不用摸，直接打出一张。手中三张接第四张是明杠，自己凑四张可暗杠，碰后摸到第四张可以加杠。开杠从牌尾补牌，加杠可被抢胡。</p>
 <h3>五组一将</h3><p>顺子、刻子、杠各算一组，再配一对将。自己摸到叫自摸，接别人打的牌叫荣胡。胡优先于碰杠，碰杠优先于吃。多人可胡时按出牌者下家起取第一位。</p>
@@ -3732,7 +3815,7 @@ $('dialog').innerHTML='<button aria-label="关闭" data-act="close">'+icon('clos
 $('dialog').showModal();$('dialog').scrollTop=0
 }
 function help(){
-popup('苏州麻将 · 152 张版',`<h3>认牌和补花</h3><p>万、条、筒各 36 张，东南西北各 4 张。其余 28 张都要亮出补花，每张 1 花。中发白、百搭、财神也要补。开局和摸牌都自动从牌尾补，直到拿到能用的牌。点击各家花数可以看花牌。</p>
+popup('苏州麻将 · 152 张版',`${handlingTips}<h3>认牌和补花</h3><p>万、条、筒各 36 张，东南西北各 4 张。其余 28 张都要亮出补花，每张 1 花。中发白、百搭、财神也要补。开局和摸牌都自动从牌尾补，直到拿到能用的牌。点击各家花数可以看花牌。</p>
 <h3>摸打与碰杠</h3><p>本桌每局从随机一位开始，按东南西北数到两骰总点数定庄。庄家 14 张先打。闲家 13 张，轮到时摸一张再打一张。不能吃，能碰能杠。碰后直接出牌，杠后从牌尾补牌。自己凑四张可暗杠，碰后再摸到第四张可加杠。加杠时别人能胡这张就可抢杠。</p>
 <h3>普通小胡</h3><p>四组顺子、刻子或杠和一对将。自己摸到至少 3 花，接别人打的牌至少 4 花。数牌明杠或加杠 1 花，暗杠 2 花。风碰 1 花，手里三张相同的风牌算 2 花，风明杠或加杠 3 花，风暗杠 4 花。加杠替换原碰，不重复算。自己的花数计入当前风暗刻，对手只显示已补花牌。</p>
 <h3>哪些情况可以免花数限制</h3><p>大门清指没补花、没有风碰和杠，可以碰数牌。小门清指有花，没碰过也没明杠，可以有暗杠。</p><p>七小对是没碰杠的七个对子，四张相同可作两对。对对胡用四组刻子或杠加一对。清一色全为同一种数牌花色，混一色是同一种花色加风牌。</p><p>大吊车是四组已经碰杠，单等一张配将。杠开指杠牌或补花后补到胡牌张。抢杠、海底捞月也免普通起胡花数。</p>
@@ -3773,4 +3856,5 @@ game=loadPractice()
 tab=inviteCode()?'room':'home'
 if(tab==='home'&&history.state?.jadeMode)history.replaceState(null,'')
 render()
-</script><script id="parlorScript" src="./canal-v5.js" defer></script></body></html>
+
+</script><script id="parlorScript" src="./canal-v6.js" defer></script></body></html>
