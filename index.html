@@ -1096,6 +1096,45 @@ body.onTable[data-desk="2"] :is(.game,.diceOpening){background-position:15% cent
 @media(max-width:500px){.chatSide{grid-template-columns:72px minmax(0,1fr)}#lounge{width:98vw;max-width:98vw}#dmList{gap:3px;padding:7px 4px}#dmList button>i{position:absolute;top:0;right:2px}}
 @media(max-width:840px) and (orientation:landscape){.homePage main{padding-left:6px}.openDM{width:25px}}
 
+.game .myhand.rack{
+  --spaces:var(--breaks);--num:var(--cards);--space:clamp(9px,1.35vw,17px);--between:clamp(2px,.34vw,4px);--limit:min(5.35vw,62px);
+  container-type:inline-size;gap:var(--between);width:100%;max-width:100%;flex-wrap:nowrap;justify-content:center;
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none
+}
+.tw .game .myhand.rack{--limit:min(4.65vw,53px)}
+.game .rack .tileLine{display:contents}
+body .game .myhand.rack .tileLine button{
+  --w:var(--limit);--w:min(var(--limit),calc((100cqw - (var(--num) - 1) * var(--between) - var(--spaces) * var(--space) - 2px) / var(--num)));
+  flex:none
+}
+.rack .offsetTile{margin-left:var(--space)}
+.rack button[data-pack]:after{
+  position:absolute;content:"";pointer-events:none;inset:auto calc(var(--between)*-.51) calc(var(--w)*-.16 - 5px);height:2px;
+  border-radius:2px;background:#e5c287d9
+}
+.rack.arranging button.selected .tile{outline:2px solid #f7c56e;outline-offset:0;filter:drop-shadow(0 0 6px #ffc5736b)}
+.rack.arranging .selected::before{
+  content:"✓";position:absolute;right:-2px;top:-5px;z-index:1;background:#f8d18c;color:#08362d;
+  font-size:clamp(10px,1.5vw,13px);font-weight:bold;border-radius:100%;width:1.42em;line-height:1.42em;box-shadow:0 1px 4px #052e26aa
+}
+@media(max-width:600px){
+ .game .myhand.rack,.tw .game .myhand.rack{
+   --spaces:var(--cuts);--num:var(--short);--space:2.25vw;--between:.74vw;--limit:10.75vw;
+   flex-direction:column;gap:19px
+ }
+ .tw .game .myhand.rack{--limit:9.08vw}
+ .game .rack .tileLine{display:flex;gap:var(--between);justify-content:center}
+ .rack .tileLine .offsetTile:first-child{margin-left:0}
+ .game .rack.arranging~.actions button,.tw .game .rack.arranging~.actions button{padding-inline:10px;min-width:0}
+ .game .myhand.rack button[data-pack]:after{bottom:calc(var(--w)*-.16 - 4px)}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .advanced .game.proGame .myhand.rack{--between:2px;--space:1vw;--limit:41px;--spaces:var(--breaks);--num:var(--cards);gap:2px;flex-direction:row}
+ .advanced .proGame .rack .tileLine{display:contents}
+ .advanced .proGame .rack .tileLine .offsetTile:first-child{margin-left:var(--space)}
+ .advanced .proGame .actions{max-width:202px}
+ .advanced .proGame .rack~.actions button{padding-inline:6px;min-width:43px}
+}
 </style><body><header id="head"></header><main id="app"></main><dialog id="dialog"></dialog><dialog id="club"><div id="clubBar"></div><div id="clubView"></div></dialog><script>/*Copyright (c) 2015 Michelle Bu and Eric Zhang, http://peerjs.com
 
 (The MIT License)
@@ -1638,7 +1677,10 @@ if(opt)return '可以'+opt.kind+nameOf(g.last.t)+'，用手里这几张（'+name
 return '建议过。把这组亮出来暂时不能让你更接近胡牌，还会减少以后重新组牌的选择。'
 }
 if(ownResult(g,0).ok)return '已经满足'+ruleName()+'起胡条件！点“自摸”结束这一局。'
-let r=rankCuts(h,s,hasPass())[0];g.pick=h.indexOf(r.t)
+let r=rankCuts(h,s,hasPass())[0]
+const packed=g.rack?.packs.flat()||[]
+g.pick=h.findIndex((v,i)=>v===r.t&&!packed.includes(i))
+if(g.pick<0)g.pick=h.indexOf(r.t)
 let c=counts(h),why=r.t>=27&&c[r.t]===1?'这张字牌落单，不能接顺子。':r.score<3?'它附近没有同花色的牌，很难连成顺子。':'这样能保留更有用的组合。'
 return '建议打'+nameOf(r.t)+'。'+(r.w?.length?listening(r.left)+'。还没亮出的相关牌最多有 '+r.outs+' 张。':why+'之后再改善 '+r.d+' 次就有机会听牌。')
 }
@@ -1647,6 +1689,7 @@ function play(){
 const online=tab==='room'
 if(game.phase==='dice')return useStudio?studioOpening(online,game):tableModes()+dealerDrawScreen(online)
 let g=game,h=g.h[0],s=g.s[0],on=playing(),offer=g.phase==='offer',end=g.phase==='end',huNow=on&&ownResult(g,0).ok
+let rack=syncRack(g)
 let wait=(!on&&!end)?listening(h):"",actions='',msg='',m=g.pick,txt=(g.events.at(-1)||'')
 let desks=[2,3,1,0].map(p=>{
 let last=g.last?.p===p&&!g.last?.rob
@@ -1666,6 +1709,12 @@ if(!huNow)actions+='<button class="gold" data-act="throw" '+(m<0?'disabled':'')+
 }else msg=online?g.notice:g.phase==='resolve'?txt:players[g.turn]+'正在出牌…'
 if(on||offer)actions=command('suggest',icon('bulb')+'提示','ghost')+actions
 let w=g.win; if(on&&m>=0){let check=listening(without(h,[h[m]]));if(check)msg+="，"+check}
+if(rack.edit){
+  msg=rack.marked.length?'已选 '+rack.marked.length+' 张，'+(rack.marked.length>1?'分组后排在左侧':'再点一张可分组'):'点选两张或更多手牌，再点「分成一组」'
+  wait='';actions=packControls(rack)
+}else if(allowArrange(g)){
+  actions='<button class="ghost packStart" data-act="arrange" title="多选手牌分组，也可按住 Shift 点选"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="5" width="6" height="14" rx="1.4"/><rect x="10" y="5" width="6" height="14" rx="1.4"/><path d="M20.5 5v14" stroke-linecap="round"/></svg>理牌</button>'+actions
+}
 let show=end&&w>=0?'<div class="groups review">'+breakdown(g.h[w],g.s[w]).map(a=>'<div><div>'+row(a)+'</div><small>'+(a.length===2?(g.outcome.pairs?'对子':'将牌'):a.length===4?'杠':a[0]===a[1]?'刻子':'顺子')+'</small></div>').join('')+'</div>':''
 let info=taiwan()?(end?(w<0?'已留牌尾 16 张，本局流局。':txt+'。五组面子加一对将，'+flowersInfo(g,w)+'。下一局重新掷骰定庄。'):
 g.note||(offer?'只能吃上家。胡优先于碰杠，碰杠优先于吃。吃碰后直接出牌，开杠后自动补摸。':on?'目标是五组面子和一对将。中发白能留在手里，不用补花。点提示看看怎么打。':'系统自动摸牌、补花。金框标出刚打出的牌，余牌数已扣除牌尾 16 张。')):end?(w<0?'牌墙已摸完，没有人胡牌。重新发牌再来一次吧。':txt+'。'+flowersInfo(g,w)+'，共 '+g.outcome.n+' 花。'+(g.outcome.tags.length?g.outcome.tags.join('、')+'可免普通起胡花数。':'普通小胡达到'+g.outcome.need+'花要求。')):
@@ -1674,7 +1723,7 @@ return `${tableTop(g,online)}
 <section class="game ${useStudio?'proGame':'felt'}">${useStudio?studioFrame(g):frame()+'<div class="desks">'+desks+'</div>'}
 <div class="status" aria-live="polite">${msg} ${wait.length?'<small>'+wait+'</small>':''}</div>
 ${end?rewardView(g):""}${show}
-<div class="myhand ${end&&w===0?'hidden':''}">${h.map((t,i)=>'<button data-act="choose" data-i="'+i+'" '+(!on||huNow?'disabled':'')+' class="'+(i===m?'selected ':'')+(g.drawn!=null&&i===h.length-1?'just':'')+'">'+tile(t)+'</button>').join('')}</div>
+${rackHTML(g,rack,!rack.edit&&(!on||huNow),end&&w===0)}
 <div class="actions">${actions}</div></section>${coach(end?'本局回顾':'小雀陪练',info)}`
 }
 function playAction(act,i){
@@ -1890,6 +1939,8 @@ function applyView(packet){
   if(packet.rev<r.revision)return
   const prior=game
   const next=packet.view
+  // The local rack is never part of a peer packet or the authoritative table.
+  if(next)next.rack=prior&&prior.roundId===next.roundId&&r.seat===packet.seat?prior.rack:null
   if(next?.phase==='dice'){
     const d=next.dice
     if(!d||![d.a,d.b].every(n=>Number.isInteger(n)&&n>=1&&n<=6)||
@@ -2206,7 +2257,7 @@ function renderRoom(){
 }
 function copyInvite(){
   const invitation=location.protocol==='file:'?'https://13584881641sun-bit.github.io/suzhou-mahjong/':location.origin+location.pathname
-  const url=invitation+'?v=canal4#room='+room.code
+  const url=invitation+'?v=canal5#room='+room.code
   const label=document.querySelector('[data-act="invite"]')
   const previous=label.innerHTML
   const fallback=()=>{ popup('复制下面的邀请链接','<input id="shareInput" readonly value="'+plain(url)+'">');$('shareInput').select() }
@@ -2637,7 +2688,7 @@ const fashion={
  hat:['帽子','不戴帽子','烟雨竹笠','邮差便帽','山茶贝雷帽',660,880,1100],
  shirt:['上衣','不穿上衣','月白盘扣衫','海风条纹衫','奶油领结衫',520,740,980],
  eyes:['眼睛','墨色圆眼','琥珀流光','雨后晴蓝','玫瑰星瞳',520,710,890],
- mask:['口罩','不戴口罩','水纹青纱','藏蓝信封','杏粉小花',320,430,550],
+ glasses:['眼镜','不戴眼镜','茶金圆镜','墨玳方框','山莓猫眼',320,430,550],
  stud:['耳饰','不戴耳饰','垂玉','银星','山茶珍珠',350,490,620],
  pants:['裤子','不穿裤子','墨青灯笼裤','栗色工装裤','蓝莓背带裤',480,560,720],
  coat:['外套','脱下外套','烟青绣褂','邮差夹克','赤陶画家衫',1060,1310,1580]
@@ -2655,7 +2706,7 @@ for(const [cat,entry] of Object.entries(wardrobeCatalog)){
 const styleNames=['素羽','水巷茶客','台北邮差','山茶小画家']
 const fashionKeys=Object.keys(fashion),decorKeys=Object.keys(furniture)
 const outfitFor=look=>Object.fromEntries(wearKeys.map(k=>[k,Number.isInteger(look?.[k])&&look[k]>=0&&look[k]<=(fashion[k]?3:2)?look[k]:0]))
-const demoLooks=[{}, {hat:1,shirt:1,stud:1,eyes:1,pants:1}, {shirt:2,hat:2,eyes:2,pants:2,coat:2}, {hat:3,eyes:3,stud:3,coat:3}]
+const demoLooks=[{}, {hat:1,shirt:1,stud:1,eyes:1,pants:1}, {shirt:2,hat:2,eyes:2,glasses:2,pants:2,coat:2}, {hat:3,eyes:3,stud:3,coat:3}]
 let adminWear=null,adminOwner='',freeRound='',draftWear=null,trialPrompt='',trialYaw=0
 function managerOn(){return !!adminWear&&adminOwner===clubKey()}
 function wearing(){return managerOn()?adminWear:profile.wear}
@@ -2685,6 +2736,7 @@ $('club').addEventListener('submit',async e=>{
   adminOwner=key;adminWear={...profile.wear}
   try{
    const last=JSON.parse(localStorage.getItem('jade-last-fitting-'+key))
+   if(last&&last.glasses==null)last.glasses=last.mask
    if(last)for(let k of Object.keys(adminWear))if(Number.isInteger(last[k])&&itemBy(k+last[k]))adminWear[k]=last[k]
   }catch{}
   draftWear=null;changedLook(false);clubAlert('已开启管理员模式')
@@ -2757,9 +2809,12 @@ function sanitizeProfile(input){
  for(const k of ['coins','xp','passes','games','wins','draws','net','netWins','rev'])if(Number.isSafeInteger(input[k])&&input[k]>=0)p[k]=input[k]
  if(Array.isArray(input.readers))p.readers=input.readers.filter(k=>typeof k==='string'&&/^[0-9a-f]{32}$/.test(k)).slice(0,6)
  p.name=safeName(input.name)||'小雀';p.avatar=avatarIndex(input.avatar)
- if(Array.isArray(input.owned))p.owned=collection.filter(x=>x.price>0&&input.owned.includes(x.id)).map(x=>x.id)
+ if(Array.isArray(input.owned)){
+   const owned=new Set(input.owned.filter(x=>typeof x==='string').map(x=>x.replace(/^mask([123])$/,'glasses$1')))
+   p.owned=collection.filter(x=>x.price>0&&owned.has(x.id)).map(x=>x.id)
+ }
  for(const k of Object.keys(p.wear)){
-   const n=input.wear?.[k],item=Number.isInteger(n)&&itemBy(k+n)
+   const n=input.wear?.[k]??(k==='glasses'?input.wear?.mask:0),item=Number.isInteger(n)&&itemBy(k+n)
    if(item&&(!item.price||p.owned.includes(item.id)))p.wear[k]=n
  }
  if(Array.isArray(input.history))p.history=input.history.filter(o=>o&&typeof o.id==='string'&&Number.isInteger(o.value)).slice(0,40)
@@ -3315,6 +3370,147 @@ document.addEventListener('keyup',e=>{if([' ','Enter'].includes(e.key))studio?.o
 for(const type of ['pointerup','pointercancel'])window.addEventListener(type,()=>studio?.overhead(false))
 
 
+// Packs live only on the local view. Each slot points to the original hand index.
+let drawnRack=null
+function syncRack(g){
+ const h=g.h[0],step=g.discardNow?.step||0
+ let r=g.rack
+ if(!r||!Array.isArray(r.hand)||!Array.isArray(r.packs)||!Array.isArray(r.marked)){
+   r=g.rack={hand:h.slice(),packs:[],marked:[],edit:false,pick:-1,step}
+ }
+ if(r.hand.length!==h.length||h.some((v,i)=>v!==r.hand[i])||step!==r.step){
+   // Preserve a chosen duplicate when a loose copy leaves the hand. On explicit
+   // discard, remove the exact copy selected, even if another one has the same face.
+   const gone=step>r.step&&g.discardNow?.p===0&&r.hand[r.pick]===g.discardNow.t?r.pick:-1
+   const last=g.turn===0&&g.phase==='turn'&&g.drawn!=null?h.length-1:h.length
+   const free=range(h.length),map=new Map()
+   const newDraw=last<h.length&&(h.length>r.hand.length||g.s[0].flatMap(x=>x.a).length!==(r.open||0))
+   if(newDraw)free.pop()
+   const carry=items=>{
+     const next=[]
+     for(const i of items){
+       if(i===gone||!Number.isInteger(i)||i<0||i>=r.hand.length)continue
+       if(!map.has(i)){
+         const pos=free.findIndex(j=>h[j]===r.hand[i])
+         if(pos<0)continue
+         map.set(i,free.splice(pos,1)[0])
+       }
+       next.push(map.get(i))
+     }
+     return next
+   }
+   r.packs=r.packs.filter(Array.isArray).map(carry).filter(a=>a.length>1)
+   r.marked=carry(r.marked)
+   if(gone>=0){r.edit=false;r.marked=[]}
+   r.hand=h.slice()
+ }
+ r.step=step;r.pick=g.pick;r.open=g.s[0].reduce((n,s)=>n+s.a.length,0)
+ if(g.phase==='offer'||g.phase==='end'||g.phase==='dice'||g.turn===0&&g.phase==='turn'&&ownResult(g,0).ok){
+   r.edit=false;r.marked=[]
+ }
+ return r
+}
+function rackLayout(g,r){
+ const h=g.h[0],used=new Set(),slots=[]
+ const drawn=g.turn===0&&g.drawn!=null&&g.phase==='turn'?h.length-1:-1
+ function add(i,pack){
+   if(!Number.isInteger(i)||i<0||i>=h.length||used.has(i))return
+   const gap=slots.length>0&&(slots.at(-1).pack!==pack||(!pack&&i===drawn))
+   slots.push({i,pack,gap,raised:r.edit?r.marked.includes(i):g.pick===i})
+   used.add(i)
+ }
+ r.packs.forEach((a,k)=>a.forEach(i=>add(i,k+1)))
+ h.forEach((_,i)=>add(i,0))
+ return {g,slots,key:slots.map(o=>(o.gap?'|':'')+o.i+(o.raised?'+':'')).join('.')}
+}
+function rackHTML(g,r,disabled,hidden){
+ const {slots}=drawnRack=rackLayout(g,r)
+ // Narrow screens use two balanced lines. Prefer breaking between complete packs.
+ const n=slots.length,cap=taiwan()?9:7
+ let cut=n,best=Infinity
+ if(n>cap)for(let j=1;j<n;j++){
+   const divides=slots[j].pack&&slots[j-1].pack===slots[j].pack
+   const score=Math.abs(n-2*j)+(divides?12:0)+Math.max(0,Math.max(j,n-j)-cap-1)*12
+   if(score<best){best=score;cut=j}
+ }
+ const groups=cut===n?[slots]:[slots.slice(0,cut),slots.slice(cut)]
+ const rows=groups.map(line=>'<span class="tileLine">'+line.map(({i,pack,gap,raised})=>{
+   const cls=[gap?'offsetTile':'',raised?'selected':''].join(' ')
+   return '<button data-act="choose" data-i="'+i+'" '+(pack?'data-pack="'+pack+'" ':'')+(disabled?'disabled ':'')+
+    'aria-pressed="'+raised+'" aria-label="'+nameOf(g.h[0][i])+(pack?'，第'+pack+'组':'')+'" class="'+cls+'">'+tile(g.h[0][i])+'</button>'
+ }).join('')+'</span>').join('')
+ const gaps=a=>a.slice(1).filter(o=>o.gap).length
+ return '<div class="myhand rack'+(hidden?' hidden':'')+(r.edit?' arranging':'')+'" style="--cards:'+n+';--breaks:'+gaps(slots)+';--short:'+Math.max(...groups.map(a=>a.length))+';--cuts:'+Math.max(...groups.map(gaps))+'">'+rows+'</div>'
+}
+function packControls(r){
+ const n=r.marked.length,part=r.packs.some(pack=>pack.some(i=>r.marked.includes(i)))
+ return command('stopArrange','取消','ghost')+
+ (part?command('unpack','拆组','ghost'):!n&&r.packs.length?command('unpack','全部拆开','ghost'):'')+
+ '<button class="gold" data-act="bindTiles" '+(n<2?'disabled':'')+'>分成一组'+(n?' · '+n:'')+'</button>'
+}
+function allowArrange(g){
+ return g&&g.h?.[0]?.length>1&&!['end','dice','offer'].includes(g.phase)&&!(playing()&&ownResult(g,0).ok)
+}
+function rackAction(a,i,shortcut){
+ const g=game
+ if(!allowArrange(g))return
+ const r=syncRack(g)
+ if(!r.edit&&(a==='arrange'||shortcut)){
+   r.marked=g.pick>=0?[g.pick]:[];r.edit=true;g.pick=-1;g.note=''
+ }
+ if(!r.edit)return
+ const marked=r.marked
+ if(a==='choose'){
+   if(!Number.isInteger(i)||i<0||i>=g.h[0].length)return
+   if(marked.includes(i))marked.splice(marked.indexOf(i),1)
+   else marked.push(i)
+ }else if(a!=='arrange'){
+   if(a==='bindTiles'){
+     if(marked.length<2)return
+     r.packs=r.packs.map(p=>p.filter(j=>!marked.includes(j))).filter(p=>p.length>1)
+     r.packs.push(marked.slice().sort((a,b)=>g.h[0][a]-g.h[0][b]||a-b))
+   }else if(a==='unpack'){
+     r.packs=marked.length?r.packs.filter(p=>!p.some(j=>marked.includes(j))):[]
+   }
+   r.edit=false;r.marked=[]
+ }
+ const slide=(a==='bindTiles'||a==='unpack')&&!matchMedia('(prefers-reduced-motion: reduce)').matches
+ const places=new Map()
+ if(slide)for(const b of document.querySelectorAll('.rack button'))places.set(b.dataset.i,b.getBoundingClientRect())
+ tone('tap');render()
+ if(slide)for(const b of document.querySelectorAll('.rack button')){
+   const prev=places.get(b.dataset.i)
+   if(!prev||!b.animate)continue
+   const next=b.getBoundingClientRect(),dx=prev.left-next.left,dy=prev.top-next.top
+   if(Math.abs(dx)+Math.abs(dy)<2)continue
+   const rise=marked.includes(Number(b.dataset.i))||dx>next.width
+   b.animate([
+    {transform:'translate('+dx+'px,'+dy+'px)',zIndex:rise?3:1},
+    {transform:'translate('+dx*.5+'px,'+(dy*.5-(rise?12:0))+'px)',zIndex:rise?3:1},
+    {transform:'translate(0,0)',zIndex:1}
+   ],{duration:265,easing:'cubic-bezier(.25,.55,.33,1)'})
+ }
+}
+let rackPress=null
+document.addEventListener('pointerdown',e=>{
+ const b=e.target.closest('.rack [data-act=choose]')
+ rackPress=b?{b,at:performance.now()}:null
+})
+document.addEventListener('pointercancel',()=>rackPress=null)
+document.addEventListener('contextmenu',e=>{if(e.target.closest('.rack button'))e.preventDefault()})
+function rackClick(e,b,a,i){
+ if(!game||!['play','room'].includes(tab))return false
+ const held=rackPress?.b===b&&performance.now()-rackPress.at>=410
+ rackPress=null
+ if(a==='choose'&&(game.rack?.edit||e.shiftKey||held)){
+   rackAction(a,i,true);return true
+ }
+ if(['arrange','stopArrange','bindTiles','unpack'].includes(a)){
+   rackAction(a,i,false);return true
+ }
+ return false
+}
+
 // Private messages are fetched per contact; pending responses never cross tabs.
 let talkTo='',talkSeq=0,threadCache=new Map(),unsent=new Map(),talkBusy=false
 function byRank(){
@@ -3428,6 +3624,7 @@ function rememberPractice(){
  try{
   const key=saveSlot()
   if(game.phase==='end'){localStorage.removeItem(key);storedSig='';return}
+  if(game.phase!=='dice')syncRack(game)
   const hand=JSON.stringify({rule:preferred,game,ledger:hasPass()&&freeRound!==game.roundId?ledger():[]})
   if(hand===storedSig)return
   localStorage.setItem(key,hand);storedSig=hand
@@ -3549,6 +3746,7 @@ $('dialog').addEventListener('close',tick)
 document.addEventListener('click',e=>{
 let b=e.target.closest('button');if(!b||b.disabled)return
 let a=b.dataset.act,i=Number(b.dataset.i)
+if(rackClick(e,b,a,i))return
 switch(a){
 case 'activateReader':case 'viewMode':case 'resetEye':case 'switchEye':return proAction(a,i)
 case 'hallRule':return hallRule(i)
@@ -3575,4 +3773,4 @@ game=loadPractice()
 tab=inviteCode()?'room':'home'
 if(tab==='home'&&history.state?.jadeMode)history.replaceState(null,'')
 render()
-</script><script id="parlorScript" src="./canal-v4.js" defer></script></body></html>
+</script><script id="parlorScript" src="./canal-v5.js" defer></script></body></html>
